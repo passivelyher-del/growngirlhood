@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pretty Little Layers — Lip Combos, Perfume Combos & Skincare</title>
+<meta name="description" content="Lip combos, perfume combos & skincare worth layering. Every product named, every shade listed, everything shoppable." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ivory:#fbf7f1; --cream:#f4eadf; --cocoa:#3e2a23; --cocoa-soft:#6b5148;
+    --gold:#c6a15b; --gold-deep:#a8834a; --blush:#ead9c8; --line:#e3d5c3;
+    --serif:"Playfair Display",Georgia,serif; --sans:"Jost","Century Gothic","Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--ivory);color:var(--cocoa);font-family:var(--sans);line-height:1.65;font-size:17px}
+  a{color:var(--gold-deep);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  header.site{border-bottom:1px solid var(--line);background:var(--ivory);position:sticky;top:0;z-index:10}
+  header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px;flex-wrap:wrap;gap:10px}
+  .logo{font-family:var(--serif);font-size:1.55rem;font-weight:700;color:var(--cocoa);cursor:pointer}
+  .logo em{color:var(--gold);font-style:italic}
+  nav.main{display:flex;gap:22px;flex-wrap:wrap}
+  nav.main a{color:var(--cocoa-soft);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+  nav.main a:hover,nav.main a.active{color:var(--gold-deep);text-decoration:none}
+
+  section.page-section{display:none}
+  section.page-section.visible{display:block}
+
+  .hero{text-align:center;padding:84px 0 60px;background:linear-gradient(var(--ivory),var(--cream))}
+  .hero .kicker{letter-spacing:.32em;text-transform:uppercase;font-size:.75rem;color:var(--gold-deep)}
+  .hero h1{font-family:var(--serif);font-size:3.2rem;line-height:1.12;margin:18px 0 14px}
+  .hero h1 em{color:var(--gold);font-style:italic}
+  .hero p{max-width:560px;margin:0 auto;color:var(--cocoa-soft);font-size:1.08rem}
+  .hero .cta{display:inline-block;margin-top:28px;background:var(--cocoa);color:var(--ivory);padding:13px 30px;border-radius:999px;letter-spacing:.08em;font-size:.9rem;text-transform:uppercase;cursor:pointer;border:none;font-family:var(--sans)}
+  .hero .cta:hover{background:var(--gold-deep);text-decoration:none}
+
+  .lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;padding:56px 0}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px 28px;text-align:center}
+  .card .tag{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-deep)}
+  .card h2{font-family:var(--serif);font-size:1.6rem;margin:10px 0}
+  .card p{color:var(--cocoa-soft);font-size:.98rem}
+  .card .btn{display:inline-block;margin-top:18px;border:1px solid var(--gold);color:var(--gold-deep);padding:9px 22px;border-radius:999px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;background:none;font-family:var(--sans)}
+  .card .btn:hover{background:var(--blush)}
+
+  .page{max-width:760px;margin:0 auto;padding:56px 22px 80px}
+  .page h1{font-family:var(--serif);font-size:2.4rem;margin-bottom:14px}
+  .page p{margin-bottom:16px;color:var(--cocoa-soft)}
+  .page p strong{color:var(--cocoa)}
+
+  article.post{max-width:720px;margin:0 auto;padding:16px 22px 40px}
+  article.post h2{font-family:var(--serif);font-size:1.7rem;margin:38px 0 10px}
+  article.post p{margin-bottom:16px}
+  article.post ul{margin:0 0 18px 20px}
+  .shop-link{display:inline-block;background:var(--blush);color:var(--cocoa);padding:8px 18px;border-radius:999px;font-size:.88rem;margin:4px 0 10px}
+  .disclosure{font-size:.82rem;color:var(--cocoa-soft);border-top:1px solid var(--line);padding-top:14px;margin:40px auto 0;max-width:720px}
+
+  footer.site{border-top:1px solid var(--line);background:var(--cream);padding:40px 0;margin-top:20px}
+  footer.site .wrap{text-align:center;color:var(--cocoa-soft);font-size:.9rem}
+  footer.site .fname{font-family:var(--serif);font-size:1.25rem;color:var(--cocoa);margin-bottom:6px}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="logo" data-nav="home">Pretty Little <em>Layers</em></div>
+    <nav class="main">
+      <a data-nav="lip-combos">Lip Combos</a>
+      <a data-nav="perfume-combos">Perfume Combos</a>
+      <a data-nav="skincare">Skincare</a>
+      <a data-nav="shop">Shop</a>
+      <a data-nav="about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HOME -->
+  <section class="page-section visible" id="home">
+    <div class="hero">
+      <div class="wrap">
+        <div class="kicker">Lip Combos · Perfume Combos · Skincare</div>
+        <h1>Pretty Little <em>Layers</em></h1>
+        <p>The lip combo library, the perfume layering cheat sheets, and the skincare routines — every product named, every shade listed, everything shoppable.</p>
+        <button class="cta" data-nav="lip-combos">Start With the Lip Combos</button>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="lanes">
+        <div class="card">
+          <div class="tag">The Hero Lane</div>
+          <h2>Lip Combos</h2>
+          <p>Liners, lipsticks and glosses that actually work together — with the exact shades, every time.</p>
+          <button class="btn" data-nav="lip-combos">Browse Combos</button>
+        </div>
+        <div class="card">
+          <div class="tag">Smell Expensive</div>
+          <h2>Perfume Combos</h2>
+          <p>Layering pairs that get compliments, from vanilla stacks to date-night blends.</p>
+          <button class="btn" data-nav="perfume-combos">Browse Combos</button>
+        </div>
+        <div class="card">
+          <div class="tag">Glass Skin Energy</div>
+          <h2>Skincare</h2>
+          <p>Routines that layer in the right order — morning glow, evening reset, nothing wasted.</p>
+          <button class="btn" data-nav="skincare">Browse Routines</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIP COMBOS -->
+  <section class="page-section" id="lip-combos">
+    <div class="page" style="padding-bottom:0;">
+      <h1>Gorgeous Lip Combos You'll Want to Screenshot</h1>
+      <p>A good lip combo is just layers that agree with each other: the right liner, the right center, the right gloss. These are the combos in heavy rotation — every product and shade named, because gatekeeping is ugly.</p>
+      <p><em>This list grows. New combos get added as they earn their spot.</em></p>
+    </div>
+    <article class="post">
+      <h2>1. Black Cherry Ombré</h2>
+      <p>The holiday-party lip. Deep plum liner faded into a rich berry gloss — dark at the edges, juicy in the middle.</p>
+      <ul>
+        <li><strong>Liner:</strong> MAC Lip Pencil in <strong>Nightmoth</strong></li>
+        <li><strong>Gloss:</strong> Fenty Beauty Gloss Bomb in <strong>The MVP</strong></li>
+      </ul>
+      <!-- Shop link: replace # with the Amazon storefront / ShopMy product link in Chunk 2 -->
+      <a class="shop-link" href="#">Shop this combo</a>
+
+      <h2>2. The Everyday NYX Nude</h2>
+      <p>The one that goes with everything: warm nude liner, a milky butter gloss center, and a lighter gloss on top for dimension.</p>
+      <ul>
+        <li><strong>Liner:</strong> NYX in <strong>Nude Truffle</strong></li>
+        <li><strong>Gloss 1:</strong> NYX Butter Gloss in <strong>Madeleine</strong></li>
+        <li><strong>Gloss 2:</strong> NYX Butter Gloss in <strong>Fortune Cookie</strong></li>
+      </ul>
+      <a class="shop-link" href="#">Shop this combo</a>
+
+      <h2>3. The Brown Liner Trick</h2>
+      <p>Yes, it's an eye liner. No, nobody can tell. A true brown liner under a milky shimmer gloss gives the softest chocolate-pink lip — this is the combo that started the trial-reel streak.</p>
+      <ul>
+        <li><strong>Liner:</strong> Flormar brown eye liner (used as lip liner)</li>
+        <li><strong>Gloss:</strong> KIKO Milano 3D Hydra Lipgloss</li>
+      </ul>
+      <a class="shop-link" href="#">Shop this combo</a>
+
+      <p style="margin-top:36px;"><em>More combos land here every week — berry tones, milky nudes, and the full holiday edit. Save this page; it's the library.</em></p>
+    </article>
+  </section>
+
+  <!-- PERFUME COMBOS -->
+  <section class="page-section" id="perfume-combos">
+    <div class="page">
+      <h1>Perfume Combos</h1>
+      <p><strong>Layering is the whole secret.</strong> The pairs and stacks that turn one perfume into a signature — vanilla bases, soft florals, date-night blends.</p>
+      <p>The first layering cheat-sheet post lands in the weekly build queue. Until then, the method never changes: oils and body care first, perfume on top, mist last — never first.</p>
+    </div>
+  </section>
+
+  <!-- SKINCARE -->
+  <section class="page-section" id="skincare">
+    <div class="page">
+      <h1>Skincare</h1>
+      <p><strong>Glass skin isn't ten steps — it's the right products, in the right order.</strong> Morning routines, evening resets, and the shower-to-perfume body routine.</p>
+      <p>The full glass-skin routine post lands in the weekly build queue.</p>
+    </div>
+  </section>
+
+  <!-- SHOP -->
+  <section class="page-section" id="shop">
+    <div class="page">
+      <h1>Shop Pretty Little Layers</h1>
+      <p><strong>Every product from every post, in two places:</strong></p>
+      <p>· <strong>Amazon storefront</strong> — the full Pretty Little Layers shop (link added when the storefront rename is done).</p>
+      <p>· <strong>ShopMy</strong> — the curated shelves, renamed to Pretty Little Layers (link added in Chunk 2).</p>
+      <p>Each post also links its exact products and shades right under every combo, so you never have to hunt.</p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="page-section" id="about">
+    <div class="page">
+      <h1>About</h1>
+      <p><strong>Pretty Little Layers</strong> is a beauty blog about one thing: layering. Lip combos built product by product, perfumes stacked so they last and get noticed, skincare in the order that makes it work.</p>
+      <p>Every post names the exact products and shades — no gatekeeping. If it's on the page, it's something worn, tested, and loved.</p>
+      <p>Find the daily version on Instagram and Facebook as Kenzie.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <p class="disclosure">This site may contain affiliate links. If you shop through them, Pretty Little Layers may earn a small commission at no extra cost to you — thank you for supporting the blog.</p>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fname">Pretty Little Layers</div>
+    <div>Lip combos, perfume combos &amp; skincare worth layering.</div>
+  </div>
+</footer>
+
+<script>
+  // Single-file navigation: nav clicks swap the visible section and update the hash,
+  // so links like prettylittlelayers.com/#lip-combos land on the right section.
+  function showSection(id) {
+    document.querySelectorAll('.page-section').forEach(function (s) {
+      s.classList.toggle('visible', s.id === id);
+    });
+    document.querySelectorAll('nav.main a').forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('data-nav') === id);
+    });
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('[data-nav]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var id = el.getAttribute('data-nav');
+      history.replaceState(null, '', '#' + id);
+      showSection(id);
+    });
+  });
+  var start = (location.hash || '#home').slice(1);
+  if (document.getElementById(start)) showSection(start);
+</script>
+
+</body>
+</html>

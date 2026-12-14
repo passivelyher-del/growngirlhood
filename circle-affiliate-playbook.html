@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Circle™ Affiliate Playbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html, body {
+  background: #FAF4F2 !important;
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  color: #3A2020;
+}
+
+:root {
+  --bg:        #FAF4F2;
+  --blush:     #F2E4E0;
+  --blush2:    #FBF0ED;
+  --rose:      #C4857A;
+  --rose-soft: #D4A099;
+  --rose-pale: #EDD5D0;
+  --gold:      #C9A86C;
+  --text:      #3A2020;
+  --text-soft: #7A5050;
+  --text-muted:#B09090;
+  --border:    rgba(196,133,122,0.18);
+  --white:     #FFFFFF;
+}
+
+/* ── PRINT STYLES ── */
+@media print {
+  .no-print { display:none !important; }
+  body { background:#FAF4F2 !important; }
+  .page-break { page-break-before: always; }
+  .section { page-break-inside: avoid; }
+}
+
+/* ── COVER ── */
+.cover {
+  background: linear-gradient(160deg, #FDF6F4 0%, #F2E4E0 60%, #FDF6F2 100%) !important;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 80px 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -60px;
+  width: 360px; height: 360px;
+  background: radial-gradient(circle, rgba(196,133,122,0.12) 0%, transparent 65%);
+  border-radius: 50%;
+}
+
+.cover::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; left: -40px;
+  width: 280px; height: 280px;
+  background: radial-gradient(circle, rgba(201,168,108,0.08) 0%, transparent 65%);
+  border-radius: 50%;
+}
+
+.cover-eyebrow {
+  font-size: 9px;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: var(--rose-soft);
+  margin-bottom: 28px;
+  position: relative; z-index: 1;
+}
+
+.cover-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(52px, 10vw, 88px);
+  font-weight: 300;
+  line-height: 0.95;
+  color: var(--text);
+  margin-bottom: 20px;
+  position: relative; z-index: 1;
+}
+
+.cover-title span {
+  font-style: italic;
+  color: var(--rose);
+  display: block;
+}
+
+.cover-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 28px auto;
+  position: relative; z-index: 1;
+}
+
+.div-line { width: 48px; height: 1px; background: linear-gradient(90deg, transparent, var(--rose-pale)); }
+.div-line.r { background: linear-gradient(90deg, var(--rose-pale), transparent); }
+.div-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--rose-pale); }
+
+.cover-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(18px, 2.5vw, 22px);
+  font-style: italic;
+  color: var(--text-soft);
+  max-width: 440px;
+  line-height: 1.65;
+  position: relative; z-index: 1;
+  margin-bottom: 48px;
+}
+
+.cover-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  padding: 12px 28px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  position: relative; z-index: 1;
+}
+
+.cover-badge span { color: var(--rose); font-weight: 500; }
+
+/* ── DOCUMENT BODY ── */
+.doc {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 48px 80px;
+  background: #FAF4F2 !important;
+}
+
+/* ── SECTION HEADERS ── */
+.section {
+  margin-bottom: 56px;
+  background: #FAF4F2 !important;
+}
+
+.section-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 72px;
+  font-weight: 300;
+  color: var(--rose-pale);
+  line-height: 1;
+  margin-bottom: -8px;
+}
+
+.section-eyebrow {
+  font-size: 8px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--rose-soft);
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+
+.section-title span { font-style: italic; color: var(--rose); }
+
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, var(--rose-pale), transparent);
+  margin: 20px 0 28px;
+}
+
+/* ── BODY TEXT ── */
+.body {
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--text-soft);
+  margin-bottom: 16px;
+}
+
+.body strong { font-weight: 500; color: var(--text); }
+
+.voice-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(18px, 2.5vw, 22px);
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+/* ── CALLOUT BOXES ── */
+.callout {
+  background: var(--blush2);
+  border-left: 3px solid var(--rose-pale);
+  border-radius: 0 8px 8px 0;
+  padding: 20px 24px;
+  margin: 24px 0;
+}
+
+.callout-label {
+  font-size: 8px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--rose-soft);
+  margin-bottom: 8px;
+}
+
+.callout p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.65;
+}
+
+.callout p strong { font-style: normal; color: var(--rose); font-weight: 400; }
+
+/* ── COMMISSION TABLE ── */
+.commission-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+}
+
+.commission-table th {
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--rose-soft);
+  font-weight: 500;
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  background: var(--blush2);
+}
+
+.commission-table td {
+  padding: 14px 16px;
+  font-size: 14px;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  background: var(--white);
+}
+
+.commission-table tr.highlight td {
+  background: rgba(196,133,122,0.06);
+  font-weight: 500;
+  color: var(--rose);
+}
+
+.commission-table .earn { color: var(--rose); font-weight: 500; }
+
+/* ── CAPTION CARDS ── */
+.caption-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 22px 24px;
+  margin-bottom: 14px;
+  position: relative;
+}
+
+.caption-label {
+  font-size: 8px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--rose-soft);
+  margin-bottom: 12px;
+}
+
+.caption-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--text);
+}
+
+.caption-note {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 10px;
+  font-style: italic;
+}
+
+/* ── DO/DON'T ── */
+.do-dont {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+@media(max-width: 560px) { .do-dont { grid-template-columns: 1fr; } }
+
+.do-box, .dont-box {
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.do-box {
+  background: rgba(196,133,122,0.06);
+  border: 1px solid rgba(196,133,122,0.2);
+}
+
+.dont-box {
+  background: #FAF4F2;
+  border: 1px solid var(--border);
+}
+
+.box-label {
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.do-box .box-label { color: var(--rose); }
+.dont-box .box-label { color: var(--text-muted); }
+
+.box-item {
+  font-size: 13px;
+  color: var(--text-soft);
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 10px;
+  line-height: 1.5;
+}
+
+.box-item:last-child { border-bottom: none; }
+.box-item .mark { flex-shrink: 0; }
+
+/* ── FAQ ── */
+.faq-item {
+  border-bottom: 1px solid var(--border);
+  padding: 20px 0;
+}
+
+.faq-q {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 10px;
+  display: flex;
+  gap: 12px;
+}
+
+.faq-q::before {
+  content: 'Q';
+  color: var(--rose);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-style: italic;
+  flex-shrink: 0;
+  line-height: 1.1;
+}
+
+.faq-a {
+  font-size: 14px;
+  color: var(--text-soft);
+  line-height: 1.75;
+  padding-left: 28px;
+}
+
+/* ── STEPS ── */
+.steps { margin: 24px 0; }
+
+.step {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.step:last-child { border-bottom: none; }
+
+.step-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  color: var(--rose-pale);
+  flex-shrink: 0;
+  line-height: 1;
+  width: 32px;
+}
+
+.step-body {}
+.step-title { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+.step-desc { font-size: 13px; color: var(--text-soft); line-height: 1.6; }
+
+/* ── PAGE HEADER (for non-cover pages) ── */
+.page-header {
+  background: var(--white) !important;
+  border-bottom: 1px solid var(--border);
+  padding: 24px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 56px;
+}
+
+.ph-left {
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.ph-right {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  font-style: italic;
+  color: var(--rose-soft);
+}
+
+/* ── CLOSING ── */
+.closing {
+  background: linear-gradient(135deg, #FDF6F4, #F2E4E0) !important;
+  padding: 64px 48px;
+  text-align: center;
+  margin-top: 56px;
+}
+
+.closing-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 300;
+  color: var(--text);
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.closing-title span { font-style: italic; color: var(--rose); }
+
+.closing-body {
+  font-size: 15px;
+  color: var(--text-soft);
+  line-height: 1.8;
+  max-width: 480px;
+  margin: 0 auto 32px;
+}
+
+.closing-sig {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-style: italic;
+  color: var(--text-soft);
+}
+
+.no-print-hint {
+  text-align: center;
+  padding: 20px;
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+</style>
+</head>
+<body>
+
+<!-- PRINT BUTTON -->
+<div class="no-print" style="position:fixed;top:20px;right:20px;z-index:999;">
+  <button onclick="window.print()" style="background:var(--rose);color:white;border:none;padding:12px 24px;border-radius:4px;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;">
+    Save as PDF
+  </button>
+</div>
+
+<!-- COVER PAGE -->
+<div class="cover">
+  <p class="cover-eyebrow">The Circle™ · by Zaria Monet</p>
+  <h1 class="cover-title">
+    The Affiliate
+    <span>Playbook.</span>
+  </h1>
+  <div class="cover-divider">
+    <div class="div-line"></div>
+    <div class="div-dot"></div>
+    <div class="div-dot" style="opacity:0.5"></div>
+    <div class="div-dot"></div>
+    <div class="div-line r"></div>
+  </div>
+  <p class="cover-sub">Everything you need to share The Circle authentically and earn while you grow.</p>
+  <div class="cover-badge">
+    <span>Circle Members Only</span>
+    &nbsp;·&nbsp;
+    <span>passivelyher.com</span>
+  </div>
+</div>
+
+<!-- DOCUMENT -->
+<div class="page-header page-break">
+  <span class="ph-left">The Circle™ · Affiliate Playbook</span>
+  <span class="ph-right">by Zaria Monet</span>
+</div>
+
+<div class="doc">
+
+  <!-- SECTION 1: WELCOME -->
+  <div class="section">
+    <div class="section-number">01</div>
+    <p class="section-eyebrow">Welcome</p>
+    <h2 class="section-title">You're in the <span>Circle family.</span></h2>
+    <div class="section-divider"></div>
+
+    <p class="voice-text">You made it in! We are SO glad you're here. Like genuinely. Listen... the fact that you're reading this means you're already doing something most people won't.</p>
+
+    <p class="body">And here's the thing about The Circle... it grows because women like you share it with other women who need it. Not as a sales tactic. As a genuine invitation. This playbook shows you exactly how to do that and get paid doing it.</p>
+
+    <p class="voice-text">Welcome to the family, boo 🦋</p>
+
+    <div class="callout">
+      <div class="callout-label">Remember This</div>
+      <p>The best affiliate is a <strong>real member</strong>. You don't need a script. You need your story. This playbook just gives you the tools to tell it effectively.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 2: WHAT YOU'RE SELLING -->
+  <div class="section">
+    <div class="section-number">02</div>
+    <p class="section-eyebrow">What You're Actually Selling</p>
+    <h2 class="section-title">Not a community.<br><span>A becoming.</span></h2>
+    <div class="section-divider"></div>
+
+    <p class="body">Here's what most affiliates get wrong: they sell the features. The Skool platform. The modules. The tools. But that's not why women join The Circle.</p>
+
+    <p class="body">Women join The Circle because they're tired of posting into the void. They're tired of their content not feeling like THEM. They're tired of showing up without a clear identity online.</p>
+
+    <p class="voice-text">The Circle fixes the thing nobody else is talking about: your identity as a creator. Once that clicks... everything else gets easy.</p>
+
+    <p class="body">When you talk about The Circle, talk about <strong>the transformation</strong>, not the features:</p>
+
+    <div class="do-dont">
+      <div class="do-box">
+        <div class="box-label">Talk about this...</div>
+        <div class="box-item"><span class="mark">✓</span> Finding your voice and identity</div>
+        <div class="box-item"><span class="mark">✓</span> Feeling clear on what to post</div>
+        <div class="box-item"><span class="mark">✓</span> A sisterhood that actually shows up</div>
+        <div class="box-item"><span class="mark">✓</span> Content finally feeling like YOU</div>
+        <div class="box-item"><span class="mark">✓</span> Building passive income with support</div>
+      </div>
+      <div class="dont-box">
+        <div class="box-label">Not this...</div>
+        <div class="box-item"><span class="mark">✕</span> "It has 10 modules and tools"</div>
+        <div class="box-item"><span class="mark">✕</span> "It's a Skool community"</div>
+        <div class="box-item"><span class="mark">✕</span> "There's a Content Haus and..."</div>
+        <div class="box-item"><span class="mark">✕</span> "You get access to resources"</div>
+        <div class="box-item"><span class="mark">✕</span> Listing everything that's inside</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: YOUR AFFILIATE LINK -->
+  <div class="section">
+    <div class="section-number">03</div>
+    <p class="section-eyebrow">Your Affiliate Link</p>
+    <h2 class="section-title">How it <span>works.</span></h2>
+    <div class="section-divider"></div>
+
+    <p class="body">Your affiliate link is inside your Beacons account under the Affiliate section. Every time someone joins The Circle through your unique link, you earn a commission automatically. No chasing. No invoicing. It just lands.</p>
+
+    <p class="body">Here's how the current structure works:</p>
+
+    <table class="commission-table">
+      <thead>
+        <tr>
+          <th>Circle Price</th>
+          <th>Your Commission</th>
+          <th>You Earn Per Sale</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight">
+          <td>Current Price</td>
+          <td>Check your Beacons dashboard</td>
+          <td class="earn">Updated automatically</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <div class="callout-label">Important Note</div>
+      <p>Your exact commission rate and earnings per sale are always live inside your <strong>Beacons affiliate dashboard</strong>. As the Circle price increases over time, your earnings per sale go up too. Promoting early is always the smartest move.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <span class="step-n">01</span>
+        <div class="step-body">
+          <div class="step-title">Find your link</div>
+          <div class="step-desc">Go to your Beacons account... click Affiliates... copy your unique link. This is the link you share everywhere.</div>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-n">02</span>
+        <div class="step-body">
+          <div class="step-title">Add it to your Beacons page</div>
+          <div class="step-desc">Put it as a button on your link in bio. Label it something like "Join The Circle" or "The community I'm in."</div>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-n">03</span>
+        <div class="step-body">
+          <div class="step-title">Share it in your content</div>
+          <div class="step-desc">Reference it naturally in posts, stories, and captions. Never just drop a link cold... always give context first.</div>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-n">04</span>
+        <div class="step-body">
+          <div class="step-title">Track your earnings</div>
+          <div class="step-desc">Check your Beacons affiliate dashboard anytime to see clicks, conversions, and earnings in real time.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: FIND HER QUIZ -->
+  <div class="section">
+    <div class="section-number">04</div>
+    <p class="section-eyebrow">Your Secret Weapon</p>
+    <h2 class="section-title">The Find Her <span>Quiz.</span></h2>
+    <div class="section-divider"></div>
+
+    <p class="voice-text">"Instead of posting your affiliate link cold... share the Find Her quiz first. It's free. It takes 2 minutes. And it does the selling for you."</p>
+
+    <p class="body">The Find Her quiz reveals a woman's faceless creator identity and shows her exactly why her content isn't converting. At the end of the quiz she's already sold on The Circle because she just felt what it does firsthand.</p>
+
+    <p class="body">This converts way better than a cold link because she got value FIRST. She trusts the recommendation before she even sees the price.</p>
+
+    <div class="callout">
+      <div class="callout-label">How To Share It</div>
+      <p>Take this free 2-minute quiz... it'll tell you exactly what kind of faceless creator you are and why your content isn't converting yet. Changed how I see my whole brand. Then drop the link.</p>
+    </div>
+
+    <p class="body" style="margin-top:16px;">Your Find Her quiz link is pinned inside The Circle Skool community. Grab it from there before you start promoting.</p>
+  </div>
+
+  <!-- SECTION 5: CONTENT STUDIO -->
+  <div class="section page-break">
+    <div class="section-number">05</div>
+    <p class="section-eyebrow">Create Your Promo Content</p>
+    <h2 class="section-title">Use the Content <span>Studio.</span></h2>
+    <div class="section-divider"></div>
+
+    <p class="body">As a Circle member you have access to the Content Studio... the AI-powered tool suite built specifically for faceless creators. Use it to create your affiliate promo content so it sounds like YOU and not like a generic ad.</p>
+
+    <p class="voice-text">Don't write your promo captions from scratch. Open the Content Studio, use Just Post It, tell it you want to share The Circle authentically, and let it write the first draft. Then make it yours.</p>
+
+    <p class="body">Here's how to use each tool for affiliate content:</p>
+
+    <div class="steps">
+      <div class="step">
+        <span class="step-n">✦</span>
+        <div class="step-body">
+          <div class="step-title">Just Post It... for quick promo content</div>
+          <div class="step-desc">Type your honest experience with The Circle as your "moment." Select "drive to my product or link" as your goal. Get a full caption in 60 seconds.</div>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-n">✦</span>
+        <div class="step-body">
+          <div class="step-title">Hooks Library... for your opening line</div>
+          <div class="step-desc">Filter by "Product Push" or "Story/Reveal." Tap a hook, add your niche, customize it. Use it to open your Circle promo reel or caption.</div>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-n">✦</span>
+        <div class="step-body">
+          <div class="step-title">30-Day Calendar... for consistent promotion</div>
+          <div class="step-desc">Include "promote The Circle" as one of your upcoming events. The calendar will build natural mention points throughout your month without it feeling forced.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-label">Pro Tip</div>
+      <p>The best affiliate content doesn't <strong>look like affiliate content</strong>. It looks like you talking about your life and your growth. The Circle just happens to be part of that story.</p>
+    </div>
+
+    <!-- DONE FOR YOU CAPTIONS -->
+    <p class="body" style="margin-top:32px;"><strong>Done-for-you captions you can use right now:</strong></p>
+    <p class="body" style="margin-bottom:20px;">Customize these with your real experience. Never post something that isn't true for you.</p>
+
+    <div class="caption-card">
+      <div class="caption-label">Caption 01 : Story Format</div>
+      <p class="caption-text">I've been creating content for [timeframe] and the thing that finally changed everything wasn't a new tool or a new strategy.<br><br>It was finally understanding who my AI persona actually IS.<br><br>Once that clicked... I stopped second guessing every post. I stopped starting over every week. I stopped feeling like I was just going through the motions.<br><br>If you're building a faceless brand and something still feels off... it might not be your content. It might be your identity.<br><br>There's a quiz that'll show you exactly what I mean. Link in bio. It's free and it's 2 minutes.</p>
+      <p class="caption-note">Drop your affiliate link or the Find Her quiz link in bio before posting.</p>
+    </div>
+
+    <div class="caption-card">
+      <div class="caption-label">Caption 02 : Direct Recommendation</div>
+      <p class="caption-text">Okay I don't usually talk about things I'm part of but I have to say this...<br><br>The Circle has been the most honest creative space I've found for women building faceless AI brands.<br><br>It's not a course. It's not a vault of things to consume. It's a room where you actually figure out who your creator is... and then you have a whole community helping you build on it.<br><br>It's currently [price] and the price is going up soon. If you've been on the fence: link in bio.</p>
+      <p class="caption-note">Update the price to current price before posting.</p>
+    </div>
+
+    <div class="caption-card">
+      <div class="caption-label">Caption 03 : Soft Story</div>
+      <p class="caption-text">POV: you've been posting for months and your content still doesn't feel like you.<br><br>That was me until I stopped trying to fix my content and started working on my identity as a creator instead.<br><br>Everything changed after that. The clarity. The consistency. The confidence.<br><br>If that hit different... take the free quiz in my bio. It'll show you exactly where you are and what's actually blocking you.</p>
+      <p class="caption-note">Use the Find Her quiz link for this one specifically.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 6: DO'S AND DON'TS -->
+  <div class="section">
+    <div class="section-number">06</div>
+    <p class="section-eyebrow">What To Say... What Not To Say</p>
+    <h2 class="section-title">Keep it <span>real.</span></h2>
+    <div class="section-divider"></div>
+
+    <p class="body">The fastest way to kill your credibility AND your conversions is to oversell. Women can feel desperation through a screen. Here's how to stay in your lane.</p>
+
+    <div class="do-dont">
+      <div class="do-box">
+        <div class="box-label">Always...</div>
+        <div class="box-item"><span class="mark">✓</span> Share your real experience</div>
+        <div class="box-item"><span class="mark">✓</span> Say what specifically changed for you</div>
+        <div class="box-item"><span class="mark">✓</span> Let the quiz do the heavy lifting</div>
+        <div class="box-item"><span class="mark">✓</span> Be honest if you're still growing</div>
+        <div class="box-item"><span class="mark">✓</span> Mention it naturally in context</div>
+      </div>
+      <div class="dont-box">
+        <div class="box-label">Never...</div>
+        <div class="box-item"><span class="mark">✕</span> Promise specific results or income</div>
+        <div class="box-item"><span class="mark">✕</span> Say it "changed your life" if it hasn't</div>
+        <div class="box-item"><span class="mark">✕</span> Spam your link without context</div>
+        <div class="box-item"><span class="mark">✕</span> Pressure people or create fake urgency</div>
+        <div class="box-item"><span class="mark">✕</span> Promote if you're not actively using it</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-label">The Golden Rule</div>
+      <p>Only promote The Circle to women you <strong>genuinely believe it would help</strong>. Your audience trusts you. Honor that.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 7: FAQ -->
+  <div class="section">
+    <div class="section-number">07</div>
+    <p class="section-eyebrow">What People Will Ask You</p>
+    <h2 class="section-title">The <span>FAQ.</span></h2>
+    <div class="section-divider"></div>
+
+    <p class="body">Here are the questions you'll get asked and exactly how to answer them.</p>
+
+    <div class="faq-item">
+      <div class="faq-q">What is The Circle exactly?</div>
+      <div class="faq-a">It's a membership community for women building faceless AI creator brands. Not a course... more like a creative home where you figure out your identity as a creator and build from there with a real sisterhood around you.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Is it worth the price?</div>
+      <div class="faq-a">That's something only you can answer from your own experience. Share what it's given you specifically. Don't oversell it... let your honest answer do the work.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Do you have to show your face?</div>
+      <div class="faq-a">No. The Circle is built specifically for faceless AI creators. Everything inside is designed around building a brand without showing your face.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">What do you actually get inside?</div>
+      <div class="faq-a">Access to the Content Studio tools, the Content Haus, HER Playbook, the sisterhood community, and the affiliate program. Plus Zaria and the team are active in the room.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Is the price going up?</div>
+      <div class="faq-a">Yes. The price increases as The Circle grows and more value gets added. Right now is the best time to join. That's not a sales tactic... it's just true.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Can I get a refund?</div>
+      <div class="faq-a">All sales are final per The Circle's refund policy. Direct them to passivelyher.com for full details before they purchase.</div>
+    </div>
+
+  </div>
+
+  <!-- SECTION 8: TRACK YOUR IMPACT -->
+  <div class="section">
+    <div class="section-number">08</div>
+    <p class="section-eyebrow">Track Your Impact</p>
+    <h2 class="section-title">Know your <span>numbers.</span></h2>
+    <div class="section-divider"></div>
+
+    <p class="body">Knowing what's working helps you do more of it. Here's how to track your affiliate performance without overcomplicating it.</p>
+
+    <div class="steps">
+      <div class="step">
+        <span class="step-n">01</span>
+        <div class="step-body">
+          <div class="step-title">Check your Beacons affiliate dashboard weekly</div>
+          <div class="step-desc">See how many clicks your link is getting, how many converted to sales, and what you've earned. Look for patterns in when you get the most clicks.</div>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-n">02</span>
+        <div class="step-body">
+          <div class="step-title">Notice which content drives the most clicks</div>
+          <div class="step-desc">Was it a Reel? A story? A caption? Double down on whatever format is sending people to your link. Let data tell you what to post more of.</div>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-n">03</span>
+        <div class="step-body">
+          <div class="step-title">Share your wins inside The Circle</div>
+          <div class="step-desc">Drop your affiliate wins in the Proof It's Working room. Your success inspires other members and builds your credibility as someone who's actually doing it.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-label">Consistency Beats Intensity</div>
+      <p>One authentic mention per week outperforms <strong>five promotional posts in one day</strong>. Show up consistently with your real story and the sales will follow.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- CLOSING -->
+<div class="closing">
+  <h2 class="closing-title">Now go share<br><span>your story.</span></h2>
+  <p class="closing-body">You don't need to be a marketer. You don't need the perfect caption. You just need to be honest about what The Circle has meant to you. That's enough. That's everything.</p>
+  <p class="closing-sig">"Authenticity converts." — @imani.ai_</p>
+  <div style="margin-top:32px;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-muted);">
+    The Circle™ · by Zaria Monet · passivelyher.com
+  </div>
+</div>
+
+<div class="no-print-hint no-print">
+  Click "Save as PDF" in the top right to download this guide.
+</div>
+
+</body>
+</html>

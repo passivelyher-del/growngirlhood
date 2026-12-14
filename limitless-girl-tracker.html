@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Limitless Girl Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF6EF; --blush:#F4E3E1; --blush-deep:#EFD4D2;
+  --burgundy:#6B1620; --burgundy-2:#4E0F17; --gold:#A9812F; --gold-light:#C9A55C;
+  --ink:#2B211D; --ink-soft:#6B5D56; --line:#D8B9AE; --white:#FFFDFB;
+  --display:'Playfair Display',serif; --accent:'Cormorant Garamond',serif; --body:'DM Sans',sans-serif;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;}
+h1,h2,h3{font-family:var(--display);margin:0;color:var(--burgundy);font-weight:700;}
+.script{font-family:var(--accent);font-style:italic;color:var(--gold);}
+.eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:.7rem;color:var(--ink-soft);}
+.wrap{max-width:640px;margin:0 auto;padding:24px;}
+a,button{ font-family:var(--body); }
+input,textarea{ font-family:var(--body); }
+.hidden{ display:none !important; }
+
+.framed{ position:relative; border:1px solid var(--gold); padding:26px; border-radius:2px; background:var(--white); }
+.framed::before,.framed::after,.framed .dot-tl,.framed .dot-br{ content:''; position:absolute; width:6px; height:6px; border-radius:50%; background:var(--gold); }
+.framed::before{top:-3px;left:-3px;} .framed::after{bottom:-3px;right:-3px;}
+.framed .dot-tl{top:-3px;right:-3px;} .framed .dot-br{bottom:-3px;left:-3px;}
+
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:13px 24px; border-radius:999px; font-size:.85rem; cursor:pointer; border:1px solid transparent; width:100%; margin-top:10px; }
+.btn--primary{ background:var(--burgundy); color:var(--white); }
+.btn--gold{ background:var(--gold); color:var(--white); }
+.btn--outline{ background:transparent; border-color:var(--burgundy); color:var(--burgundy); }
+.btn--ghost{ background:transparent; border:none; color:var(--ink-soft); text-decoration:underline; font-size:.8rem; width:auto; padding:6px; margin:6px auto 0; display:block; }
+
+input[type=text], input[type=password], textarea{
+  width:100%; border:1px solid var(--line); border-radius:6px; padding:12px; font-size:.95rem;
+  background:var(--white); color:var(--ink); margin-top:6px;
+}
+textarea{ min-height:70px; resize:vertical; }
+label.field-label{ font-size:.85rem; color:var(--ink-soft); display:block; margin-top:16px; }
+
+.card{ background:var(--white); border:1px solid var(--line); border-radius:6px; padding:18px; margin-top:16px; }
+.card h3{ font-size:1rem; margin-bottom:4px; }
+.card .hint{ font-family:var(--accent); font-style:italic; color:var(--ink-soft); font-size:.95rem; margin:0 0 8px; }
+
+.top-status{ display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.top-status .day-label{ font-family:var(--display); color:var(--burgundy); font-size:1.3rem; }
+.top-status .date-label{ font-size:.78rem; color:var(--ink-soft); }
+.streaks{ display:flex; gap:14px; font-size:.78rem; color:var(--ink-soft); margin-bottom:10px; }
+.streaks b{ color:var(--burgundy); font-family:var(--display); font-size:1rem; }
+.dot-strip{ display:flex; gap:6px; margin-bottom:18px; }
+.dot-strip .dot{ width:10px; height:10px; border-radius:50%; background:var(--line); }
+.dot-strip .dot.filled{ background:var(--gold); }
+.dot-strip .dot.today{ box-shadow:0 0 0 2px var(--burgundy); }
+
+.voice-note{ font-family:var(--accent); font-style:italic; font-size:1.15rem; color:var(--burgundy); background:var(--blush); border-radius:6px; padding:18px; margin-bottom:18px; }
+
+.method369-row{ display:flex; gap:8px; margin-top:8px; }
+.tally-btn{ flex:1; border:1px solid var(--gold); background:var(--white); color:var(--burgundy); border-radius:6px; padding:12px 6px; text-align:center; cursor:pointer; font-size:.82rem; }
+.tally-btn small{ display:block; font-size:.7rem; color:var(--ink-soft); margin-top:2px; }
+
+.proof-wall{ margin-top:30px; }
+.proof-card{ background:var(--white); border:1px solid var(--line); border-radius:6px; padding:14px 16px; margin-bottom:12px; }
+.proof-card.light{ opacity:.65; }
+.proof-card .meta{ font-size:.72rem; color:var(--ink-soft); letter-spacing:.05em; text-transform:uppercase; margin-bottom:6px; }
+.proof-card p{ margin:4px 0; font-size:.9rem; }
+
+.overlay{ position:fixed; inset:0; background:rgba(43,33,29,.75); display:flex; align-items:center; justify-content:center; z-index:50; padding:20px; }
+.overlay .box{ background:var(--cream); border-radius:8px; padding:34px 26px; max-width:440px; text-align:center; }
+.overlay h2{ font-size:1.6rem; margin-bottom:14px; }
+.overlay p{ font-family:var(--accent); font-style:italic; font-size:1.15rem; color:var(--ink-soft); margin-bottom:20px; }
+
+.roll-call button{ display:block; width:100%; text-align:left; background:var(--white); border:1px solid var(--line); border-radius:6px; padding:14px; margin-top:10px; cursor:pointer; font-size:.9rem; }
+.roll-call button:hover{ border-color:var(--gold); }
+
+.sign-off{ text-align:center; font-family:var(--accent); font-style:italic; color:var(--ink-soft); margin:26px 0 6px; }
+
+.backup-box{ margin-top:30px; padding-top:20px; border-top:1px solid var(--line); text-align:center; }
+.backup-box textarea{ font-size:.72rem; }
+</style>
+</head>
+<body>
+
+<div class="wrap" id="app"></div>
+
+<script>
+/* ============ DATA LAYER ============ */
+const STORAGE_KEY = 'limitlessGirlTracker_v1';
+const PASSCODE = 'LIMITLESS7';
+
+const VOICE_NOTES = [
+"Welcome, Limitless Girl. I don't care what got you here... a rock bottom, a Tuesday where you got tired of playing small, or just curiosity. You're one of us now. Today isn't about doing everything right. It's about proving to yourself that you showed up. That's the whole assignment.",
+"Yesterday doesn't need a sequel. Today just needs you, showing up one more time.",
+"Nobody's watching this page but you and me. So be honest here, even on the days you don't feel like a Limitless Girl yet. Especially those days.",
+"You don't have to feel like her yet. You just have to keep writing like she's already here. The feeling catches up eventually.",
+"Halfway through your first week. Most people quit around now. You didn't.",
+"I'm not asking for motivation today. I'm asking for one page. That's it.",
+"Seven days straight. That's not luck, that's discipline showing up quietly while nobody was clapping for you. Sis, this is real now.",
+"The excitement from Day 1 is gone by now, and that's fine. This week isn't about hype. It's about showing up when it's boring.",
+"You've already proven you can start. This week is about proving you can continue.",
+"Double digits. Write that down somewhere, because in a month you won't remember how far ten days used to feel.",
+"If today feels like a chore, do it anyway. The Limitless Girl isn't the one who always feels like it. She's the one who does it regardless.",
+"Somebody out there gave up on Day 3. You're still here on Day 12. Let that sit with you for a second.",
+"You don't need a new plan. You need to trust the one you already committed to.",
+"Two weeks. You are officially harder to stop than you think you are.",
+"Somewhere around now, this stops being something you're doing and starts being who you are. Notice that shift.",
+"Scroll down and look at your proof wall. That's not a journal anymore. That's evidence.",
+"You don't need to convince anybody else this is working. Convince the version of you reading this a year from now.",
+"The old you would've quit by now. Introduce yourself to the one who didn't.",
+"You're not chasing the Limitless Girl anymore. You're catching up to becoming her.",
+"One more day until three weeks. Don't you dare stop now.",
+"Twenty-one days. This is officially a habit now, not a phase. Look at what you built while nobody was checking in on you but yourself.",
+"You don't need me to hype you up today. You already know what this is.",
+"This is the season where discipline gets boring and boring is exactly what's working. Stay boring.",
+"If someone asked you right now who you're becoming, you'd actually have an answer. Sit with that.",
+"You've written your way through good weeks and bad ones. Both counted.",
+"Five days left in this round. Not because it's ending, but because a new one is about to begin either way.",
+"I want you to reread your Day 1 entry today. Look at the difference.",
+"Almost there. Whatever \"there\" means for you this time, you're close enough to touch it.",
+"Three days left. Not because the work stops, but because it's about to become something you don't need a counter for.",
+"Tomorrow is 31. Whatever you decide after that... keep going, or start a fresh round... you already proved the thing that mattered. You showed up.",
+"Look at everything behind you. That's not a streak. That's a woman who decided, on purpose, over and over, to become her. Whatever you choose next, you already did the hard part."
+];
+const EVERGREEN_NOTE = "Keep going, sis. The proof speaks for itself now.";
+
+const PROMPTS = [
+"What does the Limitless Girl already have that I'm still waiting on?",
+"What's one thing I did today that the old me wouldn't have?",
+"What am I ready to stop apologizing for?",
+"If money were already handled, what would I do differently today?",
+"What's a fear I acted through today instead of around?",
+"Who did I have to become today?",
+"What's already working that I haven't given myself credit for?",
+"What am I tolerating that she wouldn't?",
+"What did discipline look like for me today, even in a small way?",
+"What's a thought I need to stop repeating?",
+"What's one door that opened because I didn't quit?",
+"What does peace feel like in my body right now?",
+"What's something I manifested that I almost missed?",
+"Where am I still shrinking, and why?",
+"What would I do today if I already trusted myself completely?",
+"What's a version of love I'm ready to receive?",
+"What did I used to beg for that I now just expect?",
+"What's a boundary I held today?",
+"What's the story I'm ready to stop telling about myself?",
+"What did I choose today, even when it was hard?",
+"What's proof that I'm not the same woman I was a month ago?",
+"What am I building that doesn't need anyone's permission?",
+"What's something I used to fear that doesn't scare me anymore?",
+"What does my purpose look like on an ordinary Tuesday?",
+"What's a risk I'm proud I took?",
+"What did rest teach me today?",
+"What's a relationship that's shifted since I got serious about this?",
+"What's something I said out loud today that I used to only think?",
+"What does 'already done' feel like in my body right now?",
+"What am I most proud I didn't give up on?",
+"If this round ended today, what would I want to remember most?"
+];
+
+function todayStr(d = new Date()){
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function dateFromStr(s){
+  const [y,m,d] = s.split('-').map(Number);
+  return new Date(y, m-1, d);
+}
+function daysBetween(aStr, bStr){
+  const a = dateFromStr(aStr), b = dateFromStr(bStr);
+  return Math.round((b - a) / 86400000);
+}
+function prettyDate(s){
+  const d = dateFromStr(s);
+  return d.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' });
+}
+
+function loadData(){
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if(raw){ try{ return JSON.parse(raw); }catch(e){} }
+  return null;
+}
+function saveData(data){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+function newProfile(){
+  return {
+    unlocked:false,
+    allTimeStartDate:null,
+    currentRoundStartDate:null,
+    currentRound:1,
+    rollCall:null,
+    whyIStarted:'',
+    history:{},
+    weeklyFocuses:{},
+    method369Statement:'',
+    longestStreak:0,
+    shownMilestones:{}
+  };
+}
+
+let data = loadData() || newProfile();
+
+function hasContent(e){
+  if(!e) return false;
+  const m = e.m369 || {};
+  return !!(e.abundanceWho || e.abundanceHave || e.attraction || e.dailyFocusNote || e.promptResponse || e.oneWord || (m.morning>0) || (m.afternoon>0) || (m.evening>0));
+}
+
+function getEntry(dateStr){
+  if(!data.history[dateStr]) data.history[dateStr] = { round:data.currentRound, m369:{morning:0,afternoon:0,evening:0} };
+  return data.history[dateStr];
+}
+
+function computeStreaks(){
+  const dates = Object.keys(data.history).filter(d=>hasContent(data.history[d])).sort();
+  if(dates.length === 0) return {current:0, longest:0};
+  let longest = 1, run = 1;
+  for(let i=1;i<dates.length;i++){
+    if(daysBetween(dates[i-1], dates[i]) === 1){ run++; } else { run = 1; }
+    if(run > longest) longest = run;
+  }
+  // current streak: consecutive days ending at the most recent entry, only valid if that entry is today or yesterday
+  const last = dates[dates.length-1];
+  const gapToToday = daysBetween(last, todayStr());
+  let current = 0;
+  if(gapToToday <= 1){
+    current = 1;
+    for(let i=dates.length-1;i>0;i--){
+      if(daysBetween(dates[i-1], dates[i]) === 1) current++; else break;
+    }
+  }
+  return {current, longest};
+}
+
+function getDayNum(){
+  return daysBetween(data.currentRoundStartDate, todayStr()) + 1;
+}
+function getWeekIndex(dayNum){ return Math.floor((dayNum-1)/7); }
+
+/* ============ RENDER ============ */
+const app = document.getElementById('app');
+
+function render(){
+  app.innerHTML = '';
+  if(!data.unlocked){ renderLock(); return; }
+  if(!data.currentRoundStartDate){ renderRollCall(); return; }
+
+  const dayNum = getDayNum();
+  const today = todayStr();
+  checkMissedGap();
+  const milestoneKey = data.currentRound + '-' + dayNum;
+  if([7,21,31].includes(dayNum) && !data.shownMilestones[milestoneKey]){
+    data.shownMilestones[milestoneKey] = true;
+    saveData(data);
+    renderMilestone(dayNum);
+    return;
+  }
+  renderToday(dayNum, today);
+}
+
+function renderLock(){
+  const box = document.createElement('div');
+  box.innerHTML = `
+    <div class="framed" style="margin-top:60px;">
+      <p class="eyebrow center" style="text-align:center;">🦋 It's Already Done, Sis</p>
+      <h2 style="text-align:center;margin:10px 0 6px;">The Limitless Girl Tracker</h2>
+      <p style="font-family:var(--accent);font-style:italic;color:var(--ink-soft);text-align:center;margin-bottom:18px;">Enter your passcode to begin.</p>
+      <input type="password" id="pc" placeholder="Passcode">
+      <button class="btn btn--primary" id="pcBtn">Unlock</button>
+      <p id="pcErr" style="color:var(--burgundy);font-size:.8rem;text-align:center;margin-top:10px;"></p>
+      <div class="backup-box">
+        <p class="eyebrow">Already Started On Another Device?</p>
+        <textarea id="restoreCode" placeholder="Paste your backup code here to restore your progress"></textarea>
+        <button class="btn btn--outline" id="restoreBtn">Restore Progress</button>
+      </div>
+    </div>
+  `;
+  app.appendChild(box);
+  document.getElementById('pcBtn').onclick = () => {
+    const val = document.getElementById('pc').value.trim().toUpperCase();
+    if(val === PASSCODE){
+      data.unlocked = true;
+      saveData(data);
+      render();
+    } else {
+      document.getElementById('pcErr').textContent = "That's not quite it, sis. Try again.";
+    }
+  };
+  document.getElementById('restoreBtn').onclick = () => {
+    const code = document.getElementById('restoreCode').value.trim();
+    try{
+      const decoded = JSON.parse(decodeURIComponent(escape(atob(code))));
+      data = decoded;
+      data.unlocked = true;
+      saveData(data);
+      render();
+    }catch(e){
+      document.getElementById('pcErr').textContent = "That backup code didn't work. Double check you copied the whole thing.";
+    }
+  };
+}
+
+function renderRollCall(){
+  const box = document.createElement('div');
+  box.innerHTML = `
+    <div class="framed roll-call" style="margin-top:40px;">
+      <p class="eyebrow center" style="text-align:center;">Welcome, Limitless Girl</p>
+      <h2 style="text-align:center;margin:10px 0 18px;">Where are you starting from?</h2>
+      <button data-v="first-timer">First timer. This is all new.</button>
+      <button data-v="starting-over">Starting over. And that's okay.</button>
+      <button data-v="round-2">Round 2. I know what this is now.</button>
+      <button data-v="lost-count">Lost count. Just here to keep going.</button>
+    </div>
+  `;
+  app.appendChild(box);
+  box.querySelectorAll('button').forEach(btn => {
+    btn.onclick = () => {
+      data.rollCall = btn.dataset.v;
+      renderWhyStarted();
+    };
+  });
+}
+
+function renderWhyStarted(){
+  app.innerHTML = '';
+  const box = document.createElement('div');
+  box.innerHTML = `
+    <div class="framed" style="margin-top:40px;">
+      <p class="voice-note" style="margin-bottom:20px;">${VOICE_NOTES[0]}</p>
+      <label class="field-label">Before you start, tell me... why are you really doing this?</label>
+      <textarea id="whyBox" placeholder="I'm doing this because..."></textarea>
+      <button class="btn btn--gold" id="startBtn">Begin Day 1</button>
+    </div>
+  `;
+  app.appendChild(box);
+  document.getElementById('startBtn').onclick = () => {
+    data.whyIStarted = document.getElementById('whyBox').value.trim();
+    const t = todayStr();
+    if(!data.allTimeStartDate) data.allTimeStartDate = t;
+    data.currentRoundStartDate = t;
+    saveData(data);
+    render();
+  };
+}
+
+function checkMissedGap(){
+  const dates = Object.keys(data.history).filter(d=>hasContent(data.history[d])).sort();
+  if(dates.length === 0) return;
+  const last = dates[dates.length-1];
+  const gap = daysBetween(last, todayStr());
+  if(gap >= 2 && !data._gapShownFor){
+    data._gapShownFor = todayStr();
+  }
+}
+
+function renderMilestone(dayNum){
+  const box = document.createElement('div');
+  box.className = 'overlay';
+  let recapExtra = '';
+  if(dayNum === 31){
+    const s = computeStreaks();
+    const totalCheckIns = Object.keys(data.history).filter(d=>hasContent(data.history[d])).length;
+    recapExtra = `
+      <div style="text-align:left;margin:18px 0;font-size:.85rem;color:var(--ink-soft);">
+        <p>Total check-ins: <b style="color:var(--burgundy);">${totalCheckIns}</b></p>
+        <p>Longest streak: <b style="color:var(--burgundy);">${s.longest} days</b></p>
+        ${data.whyIStarted ? `<p style="font-family:var(--accent);font-style:italic;margin-top:14px;">You said you started because: "${escapeHtml(data.whyIStarted)}"</p>` : ''}
+      </div>
+      <button class="btn btn--outline" id="continueBtn">Keep Going</button>
+      <button class="btn btn--primary" id="round2Btn">Start Round 2</button>
+    `;
+  }
+  box.innerHTML = `
+    <div class="box">
+      <p class="eyebrow">Day ${dayNum} Milestone</p>
+      <h2>${dayNum === 7 ? 'One Week Down' : dayNum === 21 ? 'Twenty-One Days' : 'Thirty-One Days'}</h2>
+      <p>${VOICE_NOTES[dayNum-1]}</p>
+      ${recapExtra}
+      ${dayNum !== 31 ? '<button class="btn btn--gold" id="closeBtn">Continue</button>' : ''}
+    </div>
+  `;
+  app.appendChild(box);
+  if(dayNum !== 31){
+    document.getElementById('closeBtn').onclick = render;
+  } else {
+    document.getElementById('continueBtn').onclick = render;
+    document.getElementById('round2Btn').onclick = () => {
+      data.currentRound += 1;
+      data.currentRoundStartDate = todayStr();
+      data.rollCall = 'round-2';
+      saveData(data);
+      renderWhyStarted();
+    };
+  }
+}
+
+function escapeHtml(str){
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+function renderToday(dayNum, today){
+  const entry = getEntry(today);
+  const streaks = computeStreaks();
+  if(streaks.longest > data.longestStreak){ data.longestStreak = streaks.longest; saveData(data); }
+
+  const weekIdx = getWeekIndex(dayNum);
+  const weekKey = data.currentRound + '-' + weekIdx;
+  const isWeekStart = ((dayNum-1) % 7) === 0;
+  const weeklyFocus = data.weeklyFocuses[weekKey] || '';
+
+  const noteIndex = dayNum - 1;
+  const voiceNote = noteIndex < VOICE_NOTES.length ? VOICE_NOTES[noteIndex] : EVERGREEN_NOTE;
+  const prompt = PROMPTS[(dayNum-1) % PROMPTS.length];
+
+  // gap / return message
+  const dates = Object.keys(data.history).filter(d=>hasContent(data.history[d])).sort();
+  let returnMsg = '';
+  if(dates.length){
+    const last = dates[dates.length-1];
+    const gap = daysBetween(last, today);
+    if(gap >= 4){
+      returnMsg = `Sis, I see you. Life happened, or maybe you just needed a minute, and either one is valid. Your proof wall didn't go anywhere. Neither did you. Let's go.`;
+    } else if(gap >= 2){
+      returnMsg = `Hey. You're back. That's the only part that matters. Pick up right here, no explanation needed.`;
+    }
+  }
+
+  const box = document.createElement('div');
+  box.innerHTML = `
+    <div class="top-status">
+      <div>
+        <div class="day-label">Day ${dayNum}</div>
+        <div class="date-label">${prettyDate(today)} · Round ${data.currentRound}</div>
+      </div>
+    </div>
+    <div class="streaks">
+      <div>Current streak: <b>${streaks.current}</b></div>
+      <div>Longest: <b>${streaks.longest}</b></div>
+    </div>
+    <div class="dot-strip" id="dotStrip"></div>
+
+    ${returnMsg ? `<div class="voice-note">${returnMsg}</div>` : ''}
+    <div class="voice-note">${voiceNote}</div>
+    ${(dayNum===7||dayNum===21) && data.whyIStarted ? `<p style="font-family:var(--accent);font-style:italic;color:var(--ink-soft);margin:-6px 0 18px;">You said you started because: "${escapeHtml(data.whyIStarted)}"</p>` : ''}
+
+    <div class="card">
+      <h3>Abundance Mindset</h3>
+      <p class="hint">Who I want to be. What I want to have.</p>
+      <label class="field-label">Who I want to be</label>
+      <textarea id="abundanceWho">${escapeHtml(entry.abundanceWho||'')}</textarea>
+      <label class="field-label">What I want to have</label>
+      <textarea id="abundanceHave">${escapeHtml(entry.abundanceHave||'')}</textarea>
+    </div>
+
+    <div class="card">
+      <h3>List of Attractions</h3>
+      <p class="hint">What did you attract into your life today?</p>
+      <textarea id="attraction" placeholder="Today I attracted...">${escapeHtml(entry.attraction||'')}</textarea>
+    </div>
+
+    <div class="card">
+      <h3>7-Day Law of Attraction Tracker</h3>
+      ${isWeekStart ? `
+        <p class="hint">New week. What's your focus for the next 7 days?</p>
+        <textarea id="weeklyFocus" placeholder="This week I'm focused on...">${escapeHtml(weeklyFocus)}</textarea>
+      ` : `
+        <p class="hint">This week's focus: <em>${weeklyFocus ? escapeHtml(weeklyFocus) : '(not set)'}</em></p>
+      `}
+      <label class="field-label">How did it show up today?</label>
+      <textarea id="dailyFocusNote">${escapeHtml(entry.dailyFocusNote||'')}</textarea>
+    </div>
+
+    <div class="card">
+      <h3>369 Method</h3>
+      <label class="field-label">Your manifestation statement</label>
+      <input type="text" id="method369Statement" value="${escapeHtml(data.method369Statement||'')}" placeholder="I am...">
+      <div class="method369-row">
+        <div class="tally-btn" id="m369morning">Morning<small>${entry.m369.morning}/3</small></div>
+        <div class="tally-btn" id="m369afternoon">Afternoon<small>${entry.m369.afternoon}/6</small></div>
+        <div class="tally-btn" id="m369evening">Evening<small>${entry.m369.evening}/9</small></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Today's Manifestation Prompt</h3>
+      <p class="hint">${prompt}</p>
+      <textarea id="promptResponse">${escapeHtml(entry.promptResponse||'')}</textarea>
+    </div>
+
+    <div class="card">
+      <label class="field-label" style="margin-top:0;">One word for today</label>
+      <input type="text" id="oneWord" value="${escapeHtml(entry.oneWord||'')}" placeholder="One word...">
+    </div>
+
+    <button class="btn btn--primary" id="saveBtn">Save Today</button>
+    <p class="sign-off">Okay sis, go live it.</p>
+
+    <div class="proof-wall" id="proofWall"></div>
+
+    <div class="backup-box">
+      <p class="eyebrow">Save Your Progress</p>
+      <p style="font-size:.78rem;color:var(--ink-soft);">Copy this code and save it somewhere safe. If you ever switch devices or clear your browser, paste it back in to restore everything.</p>
+      <textarea id="backupOut" readonly></textarea>
+      <button class="btn btn--outline" id="copyBtn">Copy Backup Code</button>
+    </div>
+  `;
+  app.appendChild(box);
+
+  renderDotStrip(today);
+  renderProofWall();
+  document.getElementById('backupOut').value = btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+
+  document.getElementById('m369morning').onclick = () => bumpTally(entry, 'morning', 3);
+  document.getElementById('m369afternoon').onclick = () => bumpTally(entry, 'afternoon', 6);
+  document.getElementById('m369evening').onclick = () => bumpTally(entry, 'evening', 9);
+
+  document.getElementById('copyBtn').onclick = () => {
+    const ta = document.getElementById('backupOut');
+    const resetLabel = () => setTimeout(()=>{ document.getElementById('copyBtn').textContent = 'Copy Backup Code'; }, 1800);
+    const markCopied = () => { document.getElementById('copyBtn').textContent = 'Copied!'; resetLabel(); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ta.value).then(markCopied).catch(() => {
+        ta.select(); document.execCommand('copy'); markCopied();
+      });
+    } else {
+      ta.select(); document.execCommand('copy'); markCopied();
+    }
+  };
+
+  document.getElementById('saveBtn').onclick = () => {
+    entry.abundanceWho = document.getElementById('abundanceWho').value;
+    entry.abundanceHave = document.getElementById('abundanceHave').value;
+    entry.attraction = document.getElementById('attraction').value;
+    if(isWeekStart){
+      data.weeklyFocuses[weekKey] = document.getElementById('weeklyFocus').value;
+    }
+    entry.dailyFocusNote = document.getElementById('dailyFocusNote').value;
+    data.method369Statement = document.getElementById('method369Statement').value;
+    entry.promptResponse = document.getElementById('promptResponse').value;
+    entry.oneWord = document.getElementById('oneWord').value;
+    saveData(data);
+    render();
+  };
+}
+
+function bumpTally(entry, key, max){
+  if(entry.m369[key] < max) entry.m369[key]++;
+  saveData(data);
+  render();
+}
+
+function renderDotStrip(today){
+  const strip = document.getElementById('dotStrip');
+  const days = [];
+  for(let i=6;i>=0;i--){
+    const d = new Date(dateFromStr(today));
+    d.setDate(d.getDate()-i);
+    days.push(todayStr(d));
+  }
+  strip.innerHTML = days.map(d => {
+    const filled = hasContent(data.history[d]);
+    const isToday = d === today;
+    return `<div class="dot ${filled?'filled':''} ${isToday?'today':''}" title="${d}"></div>`;
+  }).join('');
+}
+
+function renderProofWall(){
+  const wall = document.getElementById('proofWall');
+  const dates = Object.keys(data.history).filter(d=>hasContent(data.history[d])).sort().reverse();
+  if(dates.length === 0){
+    wall.innerHTML = '<p style="text-align:center;color:var(--ink-soft);font-size:.85rem;">Your proof wall starts as soon as you save your first day.</p>';
+    return;
+  }
+  wall.innerHTML = '<p class="eyebrow center" style="text-align:center;margin-bottom:10px;">Your Proof Wall</p>' + dates.map(d => {
+    const e = data.history[d];
+    const fieldsFilled = ['abundanceWho','abundanceHave','attraction','dailyFocusNote','promptResponse','oneWord'].filter(k=>e[k]).length
+      + (e.m369.morning>0?1:0) + (e.m369.afternoon>0?1:0) + (e.m369.evening>0?1:0);
+    const light = fieldsFilled <= 1 ? 'light' : '';
+    const dNum = daysBetween(data.currentRoundStartDate, d) + 1;
+    return `
+      <div class="proof-card ${light}">
+        <div class="meta">Round ${e.round||1} · Day ${dNum} · ${prettyDate(d)}</div>
+        ${e.attraction ? `<p>✦ ${escapeHtml(e.attraction)}</p>` : ''}
+        ${e.oneWord ? `<p>One word: <em>${escapeHtml(e.oneWord)}</em></p>` : ''}
+        ${e.dailyFocusNote ? `<p>${escapeHtml(e.dailyFocusNote)}</p>` : ''}
+      </div>
+    `;
+  }).join('');
+}
+
+render();
+</script>
+</body>
+</html>

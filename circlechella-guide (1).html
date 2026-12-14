@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Circlechella · Content Haus: Palm Springs</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --blush: #F7D6D0;
+    --rose: #E8A598;
+    --mauve: #C9889A;
+    --gold: #C9A84C;
+    --deep: #3A2428;
+    --cream: #FFFAF8;
+    --soft: #F2E4E1;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: linear-gradient(160deg, #FFFAF8 0%, #F7D6D0 60%, #F2E4E1 100%);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--deep);
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  /* NAV DOTS */
+  .nav {
+    display: flex;
+    gap: 7px;
+    justify-content: center;
+    padding: 20px 0 10px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    background: rgba(255,250,248,0.85);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+  }
+
+  .dot {
+    height: 8px;
+    border-radius: 4px;
+    background: var(--rose);
+    width: 8px;
+    transition: all 0.3s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .dot.active {
+    background: var(--gold);
+    width: 22px;
+  }
+
+  /* CARD */
+  .card {
+    width: 92%;
+    max-width: 400px;
+    background: var(--cream);
+    border-radius: 22px;
+    box-shadow: 0 6px 32px rgba(180,100,110,0.12);
+    padding: 28px 22px 22px;
+    margin: 10px auto 0;
+    position: relative;
+    overflow: hidden;
+    display: none;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  .card.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .gold-top {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--rose), var(--gold), var(--rose));
+    border-radius: 22px 22px 0 0;
+  }
+
+  /* TYPOGRAPHY */
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 900;
+    color: var(--deep);
+    line-height: 1.1;
+    margin-bottom: 4px;
+    letter-spacing: -1px;
+    margin-top: 12px;
+  }
+
+  .cover-sub {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: var(--mauve);
+    font-style: italic;
+    margin-bottom: 16px;
+  }
+
+  .sec-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--deep);
+    margin-bottom: 4px;
+    line-height: 1.2;
+    margin-top: 10px;
+  }
+
+  .sec-sub {
+    font-size: 12px;
+    color: var(--mauve);
+    font-style: italic;
+    margin-bottom: 14px;
+  }
+
+  .body {
+    font-size: 13px;
+    color: var(--deep);
+    line-height: 1.8;
+    margin-bottom: 10px;
+  }
+
+  /* HIGHLIGHT BOX */
+  .hl {
+    background: linear-gradient(135deg, rgba(247,214,208,0.3), #F2E4E1);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    border-left: 3px solid var(--gold);
+  }
+
+  .hl-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--deep);
+    margin-bottom: 6px;
+  }
+
+  .bul {
+    font-size: 12px;
+    color: var(--deep);
+    line-height: 1.9;
+  }
+
+  /* RULE BOX */
+  .rule-box {
+    background: linear-gradient(135deg, rgba(232,165,152,0.13), rgba(201,168,76,0.07));
+    border: 1.5px solid var(--gold);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  .rule-box-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--deep);
+    margin-bottom: 6px;
+  }
+
+  /* TAGS */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+  }
+
+  .tag {
+    background: var(--blush);
+    color: var(--mauve);
+    border-radius: 20px;
+    padding: 3px 13px;
+    font-size: 11px;
+    font-style: italic;
+  }
+
+  /* ROLE CARDS */
+  .role-card {
+    background: var(--blush);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .role-emoji { font-size: 20px; margin-top: 2px; flex-shrink: 0; }
+
+  .role-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--deep);
+    margin-bottom: 2px;
+  }
+
+  .role-desc { font-size: 11px; color: #6B4550; line-height: 1.6; }
+
+  /* CALENDAR ITEMS */
+  .cal-item {
+    background: linear-gradient(135deg, rgba(247,214,208,0.13), #FFFAF8);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 9px;
+    border: 1px solid var(--rose);
+  }
+
+  .cal-label {
+    font-size: 10px;
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .cal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--deep);
+    margin-bottom: 6px;
+  }
+
+  .cal-item .bul { font-size: 11px; line-height: 1.8; }
+
+  /* NUMBER RULE */
+  .num-rule {
+    background: linear-gradient(135deg, rgba(232,165,152,0.13), rgba(201,168,76,0.07));
+    border: 1.5px solid var(--gold);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+
+  .num { font-size: 26px; color: var(--gold); font-weight: 700; line-height: 1; margin-bottom: 4px; }
+  .num-title { font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; color: var(--deep); margin-bottom: 5px; }
+  .num-desc { font-size: 12px; color: #6B4550; line-height: 1.7; }
+
+  /* CHECKLIST */
+  .checklist {
+    font-size: 12px;
+    color: #6B4550;
+    line-height: 2.1;
+    text-align: left;
+  }
+
+  /* CLOSE */
+  .close-emoji { font-size: 44px; text-align: center; display: block; margin-bottom: 12px; }
+
+  .close-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--deep);
+    line-height: 1.2;
+    margin-bottom: 6px;
+    text-align: center;
+  }
+
+  .close-sub {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    color: var(--mauve);
+    font-style: italic;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  .close-sig {
+    text-align: center;
+    font-size: 12px;
+    color: var(--mauve);
+    font-style: italic;
+    line-height: 1.9;
+    margin-top: 8px;
+  }
+
+  .close-sig strong { color: var(--gold); font-style: normal; }
+
+  /* BUTTONS */
+  .btns {
+    display: flex;
+    gap: 10px;
+    width: 92%;
+    max-width: 400px;
+    margin: 16px auto 0;
+  }
+
+  .btn {
+    flex: 1;
+    padding: 13px 0;
+    border-radius: 50px;
+    border: none;
+    font-size: 13px;
+    font-family: 'Playfair Display', serif;
+    cursor: pointer;
+    font-weight: 700;
+    transition: opacity 0.2s;
+  }
+
+  .btn:hover { opacity: 0.85; }
+  .btn-back { background: var(--blush); color: var(--mauve); }
+  .btn-next { background: linear-gradient(135deg, var(--rose), var(--mauve)); color: var(--cream); }
+  .btn-spacer { flex: 1; }
+
+  .page-label {
+    text-align: center;
+    font-size: 11px;
+    color: var(--mauve);
+    font-style: italic;
+    margin-top: 10px;
+  }
+
+  /* QUOTE */
+  .quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--deep);
+  }
+
+  .takeover-checklist {
+    font-size: 12px;
+    color: #6B4550;
+    line-height: 2;
+    text-align: left;
+  }
+
+  .we-win {
+    text-align: center;
+    font-size: 13px;
+    color: var(--mauve);
+    margin-top: 12px;
+    font-style: italic;
+  }
+
+  .we-win strong { color: var(--deep); }
+</style>
+</head>
+<body>
+
+<!-- NAV DOTS -->
+<div class="nav" id="nav"></div>
+
+<!-- PAGE 1: COVER -->
+<div class="card active" id="page-0">
+  <div class="gold-top"></div>
+  <div style="font-size:28px;margin-bottom:8px;margin-top:12px">🎪</div>
+  <div class="cover-title">Circle<br/>chella</div>
+  <div class="cover-sub">Content Haus: Palm Springs</div>
+  <div class="body">April 11, 2026 · The Circle's Digital Festival Takeover<br/>This month isn't just about the aesthetic. It's about <strong>showing up fully</strong> as the version of you that's already becoming.</div>
+  <div class="hl">
+    <div class="hl-title">April's Word: <span style="color:var(--gold)">EMERGE</span></div>
+    <div class="bul">Coachella isn't just a concert — it's the moment people step out of their everyday lives and arrive as a fuller, bolder version of themselves. That's exactly what you're doing in The Circle.</div>
+  </div>
+  <div class="tags">
+    <span class="tag">#Circlechella</span>
+    <span class="tag">#ContentHaus</span>
+    <span class="tag">#TheCircle</span>
+    <span class="tag">#ZariaMonet</span>
+    <span class="tag">#PassivelyHer</span>
+  </div>
+</div>
+
+<!-- PAGE 2: WHY APRIL -->
+<div class="card" id="page-1">
+  <div class="gold-top"></div>
+  <div class="sec-title">Why April<br/>Hits Different</div>
+  <div class="sec-sub">This isn't just a vibe. It's a moment.</div>
+  <div class="body">March was about realigning. Recommitting. Getting back in the room with your goals. That Pilates on a Yacht energy was intentional — stillness, clarity, intention.</div>
+  <div class="body">April is the <em>activation.</em></div>
+  <div class="hl">
+    <div class="hl-title">Coachella is the perfect metaphor:</div>
+    <div class="bul">🎪 People travel from everywhere just to show up together</div>
+    <div class="bul">✨ Everyone arrives as a fuller, bolder version of themselves</div>
+    <div class="bul">🎶 It's not about watching — it's about being part of something</div>
+    <div class="bul">🦋 You leave changed. You leave inspired.</div>
+  </div>
+  <div class="body"><strong>That's exactly what The Circle is.</strong> You didn't just join a community. You showed up to a room full of women who are becoming. April 11 is the moment we make that visible.</div>
+  <div class="rule-box">
+    <div class="quote">"You stayed in March. You emerged in April."</div>
+  </div>
+</div>
+
+<!-- PAGE 3: GIRL TO GIRL -->
+<div class="card" id="page-2">
+  <div class="gold-top"></div>
+  <div class="sec-title">Girl to Girl</div>
+  <div class="sec-sub">Let me be honest with you for a second.</div>
+  <div class="body">Most content creators are out here posting into the void. Showing up inconsistently. Blending in with everyone else.</div>
+  <div class="body">You're in this room because you don't want that. You want to be <em>seen</em>. You want to be <em>known</em> for something. You want content that actually <em>converts</em>.</div>
+  <div class="hl">
+    <div class="hl-title">Circlechella gives you three things most creators don't have:</div>
+    <div class="bul">🎯 <strong>A clear identity</strong> — your role is your niche signal</div>
+    <div class="bul">📅 <strong>A built-in content plan</strong> — you know exactly what to post and when</div>
+    <div class="bul">👑 <strong>A community amplifying you</strong> — we're posting together on purpose</div>
+  </div>
+  <div class="body">The algorithm doesn't care how hard you work in private. It cares what you do publicly, consistently, with intention.</div>
+  <div class="body">April 11 is your moment to be intentional. Out loud. Together.</div>
+  <div class="hl">
+    <div class="hl-title">you know why brands spend millions to be at Coachella?</div>
+    <div class="bul">visibility. association. culture. Circlechella gives your brand all three… for free. because you showed up to The Circle. brands don't go to Coachella to have fun. they go to be SEEN. April 11 is your moment. show up and be seen.</div>
+  </div>
+</div>
+
+<!-- PAGE 4: THE RULE -->
+<div class="card" id="page-3">
+  <div class="gold-top"></div>
+  <div class="sec-title">The Circlechella<br/>Rule</div>
+  <div class="sec-sub">Three commitments. That's it.</div>
+  <div class="num-rule">
+    <div class="num">01</div>
+    <div class="num-title">Commit to Your Role</div>
+    <div class="num-desc">You picked a character. Lean into her fully. Your festival role IS your content identity for April. Don't second guess her. Don't water her down. Show up as her completely.</div>
+  </div>
+  <div class="num-rule">
+    <div class="num">02</div>
+    <div class="num-title">Post On April 11</div>
+    <div class="num-desc">The Takeover only works if we all move together. Your post goes up between 9AM–11AM CST. That window is non-negotiable. The algorithm responds to coordinated activity.</div>
+  </div>
+  <div class="num-rule">
+    <div class="num">03</div>
+    <div class="num-title">Hype Your Circle</div>
+    <div class="num-desc">After you post, go through the room. Find every member who posted. Like it. Comment on it. Share it to your stories. We don't just post together — we WIN together.</div>
+  </div>
+</div>
+
+<!-- PAGE 5: ROLES -->
+<div class="card" id="page-4">
+  <div class="gold-top"></div>
+  <div class="sec-title">Pick Your Role</div>
+  <div class="sec-sub">Your festival character = your content identity</div>
+  <div class="body" style="margin-bottom:12px">Choose the one that feels most like <em>you becoming her.</em></div>
+  <div class="role-card"><span class="role-emoji">🎨</span><div><div class="role-name">The Creative Director</div><div class="role-desc">Aesthetic. Visual. Sets the tone before the party starts.</div></div></div>
+  <div class="role-card"><span class="role-emoji">🍽️</span><div><div class="role-name">The Foodie</div><div class="role-desc">Everything is a moment when there's good food involved.</div></div></div>
+  <div class="role-card"><span class="role-emoji">💄</span><div><div class="role-name">The Glam Guru</div><div class="role-desc">Beauty, looks, GRWM energy. Festival ready always.</div></div></div>
+  <div class="role-card"><span class="role-emoji">🎶</span><div><div class="role-name">The DJ</div><div class="role-desc">Curates the energy. The playlist. The vibe.</div></div></div>
+  <div class="role-card"><span class="role-emoji">👟</span><div><div class="role-name">The Stylist</div><div class="role-desc">The outfit is the content. Every detail is intentional.</div></div></div>
+  <div class="role-card"><span class="role-emoji">📸</span><div><div class="role-name">The Photographer</div><div class="role-desc">Documents everything beautifully. BTS queen.</div></div></div>
+  <div class="role-card"><span class="role-emoji">🌿</span><div><div class="role-name">The Wellness Guide</div><div class="role-desc">Grounded. Intentional. Breathwork between sets.</div></div></div>
+  <div class="role-card"><span class="role-emoji">🎤</span><div><div class="role-name">The Hype Woman</div><div class="role-desc">Amplifies everyone. Loud and proud about her people.</div></div></div>
+  <div class="role-card"><span class="role-emoji">🛍️</span><div><div class="role-name">The Vendor</div><div class="role-desc">Has a table. Has a bag. Business never stops.</div></div></div>
+  <div class="role-card"><span class="role-emoji">✍️</span><div><div class="role-name">The Journalist</div><div class="role-desc">Covers the festival. Recaps everything. Words are her art.</div></div></div>
+</div>
+
+<!-- PAGE 6: CALENDAR -->
+<div class="card" id="page-5">
+  <div class="gold-top"></div>
+  <div class="sec-title">The Content<br/>Calendar</div>
+  <div class="sec-sub">What to post. When to post it.</div>
+  <div class="cal-item">
+    <div class="cal-label">March 24–28</div>
+    <div class="cal-title">Outfit Week 👗</div>
+    <div class="bul">· Build your Circlechella look out loud</div>
+    <div class="bul">· Share your festival mood board</div>
+    <div class="bul">· Drop your character's aesthetic on stories</div>
+    <div class="bul">· React to other members' looks — hype them up</div>
+  </div>
+  <div class="cal-item">
+    <div class="cal-label">March 29 – April 2</div>
+    <div class="cal-title">Travel Week ✈️</div>
+    <div class="bul">· Arrival content: you're headed to Palm Springs</div>
+    <div class="bul">· What's in your carry-on as your character?</div>
+    <div class="bul">· Hotel check-in energy — what does your room look like?</div>
+    <div class="bul">· Stories: building anticipation for The Takeover</div>
+  </div>
+  <div class="cal-item">
+    <div class="cal-label">April 3</div>
+    <div class="cal-title">Pre-Game Day 🎪</div>
+    <div class="bul">· Final look drop for the group shots</div>
+    <div class="bul">· Pre-game energy post in stories</div>
+    <div class="bul">· Engage with every member dropping their look</div>
+    <div class="bul">· Countdown stories to April 11</div>
+  </div>
+  <div class="cal-item">
+    <div class="cal-label">April 4–10</div>
+    <div class="cal-title">Final Countdown 🔥</div>
+    <div class="bul">· Daily stories building hype</div>
+    <div class="bul">· Tease what your character is bringing</div>
+    <div class="bul">· Re-engage: comment, share, amplify your Circle</div>
+    <div class="bul">· 'We're really doing this' energy — let them feel it</div>
+  </div>
+  <div class="cal-item" style="border-color:var(--gold);background:linear-gradient(135deg,rgba(201,168,76,0.08),#FFFAF8)">
+    <div class="cal-label" style="color:var(--deep)">April 11 · 9–11AM CST</div>
+    <div class="cal-title">THE TAKEOVER 👑</div>
+    <div class="bul">· Your Circlechella post goes LIVE</div>
+    <div class="bul">· Use all 5 hashtags (first comment or off frame)</div>
+    <div class="bul">· Tag location: Indio, California 🌵</div>
+    <div class="bul">· After posting: go through the room and hype everyone</div>
+  </div>
+  <div class="cal-item">
+    <div class="cal-label">April 12–13</div>
+    <div class="cal-title">The After Party 🥂</div>
+    <div class="bul">· Gift card drawing for all participants</div>
+    <div class="bul">· Share your favorite moments from the event</div>
+    <div class="bul">· Recap content: what Circlechella taught me</div>
+    <div class="bul">· Celebrate publicly — this is your proof of concept</div>
+  </div>
+</div>
+
+<!-- PAGE 7: PROMOTING -->
+<div class="card" id="page-6">
+  <div class="gold-top"></div>
+  <div class="sec-title">How We're<br/>Promoting It</div>
+  <div class="sec-sub">From mystery to invitation.</div>
+  <div class="body">We're not announcing Circlechella all at once. We're <em>building it</em> in public, on purpose, so by April 11 your audience is already curious and invested.</div>
+  <div class="hl">
+    <div class="hl-title">Week 1: Mystery 🌙</div>
+    <div class="bul">· Drop your mood board without explanation</div>
+    <div class="bul">· Post your role aesthetic with no context</div>
+    <div class="bul">· Let people wonder what you're building toward</div>
+  </div>
+  <div class="hl">
+    <div class="hl-title">Week 2: Tease 🎪</div>
+    <div class="bul">· Start using the hashtags</div>
+    <div class="bul">· Mention 'something's coming' without revealing</div>
+    <div class="bul">· Stories polls: 'would you come to a digital festival?'</div>
+  </div>
+  <div class="hl">
+    <div class="hl-title">Week 3: Invitation ✨</div>
+    <div class="bul">· Reveal it's a Circle exclusive event</div>
+    <div class="bul">· 'The only way in is inside The Circle'</div>
+    <div class="bul">· Drive urgency: 'April 11 is almost here'</div>
+  </div>
+  <div class="hl">
+    <div class="hl-title">April 11: The Drop 👑</div>
+    <div class="bul">· Post goes live during the 9–11AM CST window</div>
+    <div class="bul">· Hype every Circle member who posts</div>
+    <div class="bul">· Your audience sees the community in action — that IS the ad</div>
+  </div>
+</div>
+
+<!-- PAGE 8: TAKEOVER -->
+<div class="card" id="page-7">
+  <div class="gold-top"></div>
+  <div class="sec-title">The Takeover</div>
+  <div class="sec-sub">April 11 · 9AM–11AM CST · All at once.</div>
+  <div class="body">Every Circle member posts within the same 2-hour window. The algorithm sees coordinated activity across the same hashtags and pushes ALL of our content further.</div>
+  <div class="rule-box">
+    <div class="rule-box-title">Your Post Must Include:</div>
+    <div class="takeover-checklist">
+      ✅ Your Circlechella character fully realized<br/>
+      ✅ Your festival role in the caption<br/>
+      ✅ All 5 hashtags (first comment or off frame)<br/>
+      ✅ Location: Indio, California 🌵<br/>
+      ✅ Posted between 9AM–11AM CST
+    </div>
+  </div>
+  <div class="hl">
+    <div class="hl-title">Your 4-Post Breakdown:</div>
+    <div class="bul"><strong>Post 1:</strong> Your character arriving — the vibe, the aesthetic, the look</div>
+    <div class="bul"><strong>Post 2:</strong> Your role in action — what does your character DO at the festival?</div>
+    <div class="bul"><strong>Post 3:</strong> The Circle moment — group energy, community love, we're all here</div>
+    <div class="bul"><strong>Post 4:</strong> Your closing — what Circlechella meant, what you're taking into April</div>
+  </div>
+  <div class="we-win">We don't just post together.<br/><strong>We win together. 💗</strong></div>
+</div>
+
+<!-- PAGE 9: CLOSING -->
+<div class="card" id="page-8">
+  <div class="gold-top"></div>
+  <span class="close-emoji">🦋</span>
+  <div class="close-title">You Showed Up.</div>
+  <div class="close-sub">Now emerge as who you've already been becoming.</div>
+  <div class="body">You didn't stay in March to be the same person in April. You recommitted so you could emerge. Circlechella is the moment you make that visible — to your audience, to your community, and to yourself.</div>
+  <div class="rule-box">
+    <div class="rule-box-title">The Circlechella Checklist:</div>
+    <div class="checklist">
+      ☐ Pick your festival role<br/>
+      ☐ Outfit week content (March 24–28)<br/>
+      ☐ Travel week content (March 29 – April 2)<br/>
+      ☐ Drop your final look (April 3)<br/>
+      ☐ Final countdown stories (April 4–10)<br/>
+      ☐ Post during the window: April 11, 9–11AM CST<br/>
+      ☐ Hype every Circle member who posts<br/>
+      ☐ Show up to the After Party (April 12–13)
+    </div>
+  </div>
+  <div class="close-sig">
+    See you at Content Haus. 🌵🎪<br/>
+    <strong>— Zaria Monet</strong>
+  </div>
+  <div class="tags" style="justify-content:center">
+    <span class="tag">#Circlechella</span>
+    <span class="tag">#ContentHaus</span>
+    <span class="tag">#TheCircle</span>
+  </div>
+</div>
+
+<!-- BUTTONS -->
+<div class="btns" id="btns">
+  <div class="btn-spacer" id="backSpacer"></div>
+  <button class="btn btn-back" id="backBtn" onclick="changePage(-1)" style="display:none">← Back</button>
+  <button class="btn btn-next" id="nextBtn" onclick="changePage(1)">Next →</button>
+</div>
+
+<div class="page-label" id="pageLabel">1 of 9 · Content Haus: Palm Springs</div>
+
+<script>
+  const TOTAL = 9;
+  let current = 0;
+
+  const nav = document.getElementById('nav');
+  for (let i = 0; i < TOTAL; i++) {
+    const dot = document.createElement('button');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => goTo(i);
+    nav.appendChild(dot);
+  }
+
+  function goTo(n) {
+    document.getElementById('page-' + current).classList.remove('active');
+    document.querySelector('.nav .dot:nth-child(' + (current+1) + ')').classList.remove('active');
+    current = n;
+    const card = document.getElementById('page-' + current);
+    card.classList.add('active');
+    card.style.animation = 'none';
+    card.offsetHeight;
+    card.style.animation = '';
+    document.querySelector('.nav .dot:nth-child(' + (current+1) + ')').classList.add('active');
+    updateControls();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function changePage(dir) { goTo(Math.max(0, Math.min(TOTAL - 1, current + dir))); }
+
+  function updateControls() {
+    const back = document.getElementById('backBtn');
+    const next = document.getElementById('nextBtn');
+    const spacer = document.getElementById('backSpacer');
+    back.style.display = current > 0 ? 'block' : 'none';
+    spacer.style.display = current > 0 ? 'none' : 'block';
+    if (current === TOTAL - 1) {
+      next.textContent = 'Back to Start 🎪';
+      next.onclick = () => goTo(0);
+    } else {
+      next.textContent = 'Next →';
+      next.onclick = () => changePage(1);
+    }
+    document.getElementById('pageLabel').textContent = (current+1) + ' of ' + TOTAL + ' · Content Haus: Palm Springs';
+  }
+</script>
+</body>
+</html>

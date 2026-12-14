@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Circle · Content Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:         #FAF4F2;
+  --bg2:        #FDF8F6;
+  --blush:      #F2E4E0;
+  --blush2:     #FBF0ED;
+  --rose:       #C4857A;
+  --rose-soft:  #D4A099;
+  --rose-pale:  #EDD5D0;
+  --text:       #5C3530;
+  --text-soft:  #9A6860;
+  --text-muted: #BFA0A0;
+  --border:     rgba(196,133,122,0.16);
+  --border2:    rgba(196,133,122,0.28);
+  --white:      #FFFFFF;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+  background:#FAF4F2 !important;
+  font-family:'Jost',sans-serif;
+  font-weight:300;
+  color:#5C3530;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+.layout{
+  background:#FAF4F2 !important;
+}
+
+.main{
+  background:#FAF4F2 !important;
+}
+
+/* ── SIDEBAR ── */
+.layout{display:flex;min-height:100vh;}
+
+.sidebar{
+  width:252px;flex-shrink:0;
+  background:var(--white);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  position:sticky;top:0;height:100vh;
+  overflow-y:auto;
+}
+
+.sidebar-top{
+  padding:36px 28px 28px;
+  border-bottom:1px solid var(--border);
+}
+
+.sidebar-eyebrow{
+  font-size:8px;letter-spacing:0.4em;text-transform:uppercase;
+  color:var(--rose-soft);margin-bottom:10px;
+}
+
+.sidebar-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;font-weight:300;
+  color:var(--text);line-height:1.1;
+}
+.sidebar-title em{font-style:italic;color:var(--rose);}
+
+.sidebar-tag{
+  font-size:10px;color:var(--text-muted);
+  margin-top:8px;line-height:1.5;font-weight:300;
+}
+
+.nav{padding:20px 0;flex:1;}
+
+.nav-section{
+  font-size:8px;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--rose-pale);padding:0 28px;
+  margin-top:16px;margin-bottom:6px;
+}
+
+.nav-item{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 28px;cursor:pointer;
+  transition:all 0.2s;
+  border-left:2px solid transparent;
+  font-size:13px;font-weight:400;
+  color:var(--text-soft);
+}
+
+.nav-item:hover{
+  color:var(--text);
+  background:var(--blush2);
+}
+
+.nav-item.active{
+  color:var(--rose);
+  border-left-color:var(--rose);
+  background:rgba(196,133,122,0.06);
+}
+
+.nav-icon{font-size:15px;width:18px;text-align:center;}
+
+.sidebar-foot{
+  padding:20px 28px;
+  border-top:1px solid var(--border);
+}
+
+.member-chip{
+  display:flex;align-items:center;gap:10px;
+}
+
+.member-av{
+  width:30px;height:30px;border-radius:50%;
+  background:linear-gradient(135deg,var(--rose-pale),var(--blush));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:13px;color:var(--text);font-weight:600;
+}
+
+.member-name{font-size:12px;font-weight:500;color:var(--text);}
+.member-role{font-size:10px;color:var(--rose-soft);}
+
+/* ── MAIN ── */
+.main{flex:1;overflow-y:auto;}
+
+.panel{display:none;padding:52px 48px 80px;max-width:860px;}
+.panel.active{display:block;animation:fadeIn 0.35s ease;}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── PAGE HEADER ── */
+.page-ey{
+  font-size:8px;letter-spacing:0.4em;text-transform:uppercase;
+  color:var(--rose-soft);margin-bottom:14px;
+}
+
+.page-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(40px,5vw,60px);
+  font-weight:300;line-height:0.95;
+  color:var(--text);margin-bottom:16px;
+}
+.page-title em{font-style:italic;color:var(--rose);}
+
+.page-sub{
+  font-size:14px;color:var(--text-soft);
+  line-height:1.75;max-width:520px;
+  margin-bottom:40px;
+  padding:16px 20px;
+  background:var(--blush2);
+  border-left:2px solid var(--rose-pale);
+  border-radius:0 6px 6px 0;
+}
+
+.divider{height:1px;background:var(--border);margin:32px 0;}
+
+/* ── CARDS ── */
+.tool-card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:8px;padding:28px;
+  margin-bottom:16px;cursor:pointer;
+  transition:all 0.25s;
+  display:flex;align-items:center;gap:20px;
+}
+.tool-card:hover{
+  border-color:var(--rose-soft);
+  transform:translateX(4px);
+  box-shadow:0 6px 24px rgba(196,133,122,0.08);
+}
+
+.tool-icon{
+  width:48px;height:48px;border-radius:10px;
+  background:var(--blush2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;
+}
+
+.tool-info{flex:1;}
+.tool-name{font-size:15px;font-weight:500;color:var(--text);margin-bottom:4px;}
+.tool-desc{font-size:12px;color:var(--text-soft);line-height:1.5;}
+
+.tool-arrow{
+  font-size:18px;color:var(--rose-pale);
+  transition:transform 0.2s;
+}
+.tool-card:hover .tool-arrow{transform:translateX(3px);color:var(--rose);}
+
+/* ── STAT ROW ── */
+.stat-row{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:14px;margin-bottom:40px;
+}
+
+.stat-box{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:8px;padding:18px;text-align:center;
+}
+
+.stat-n{
+  font-family:'Cormorant Garamond',serif;
+  font-size:32px;font-weight:400;color:var(--rose);
+}
+.stat-l{
+  font-size:9px;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--text-soft);margin-top:4px;
+}
+
+/* ── FORM ELEMENTS ── */
+.field{margin-bottom:22px;}
+
+.field-label{
+  display:block;font-size:9px;letter-spacing:0.25em;
+  text-transform:uppercase;color:var(--rose-soft);
+  margin-bottom:8px;
+}
+
+.field-input,.field-select,.field-textarea{
+  width:100%;
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:6px;
+  color:var(--text);
+  font-family:'Jost',sans-serif;
+  font-size:14px;font-weight:300;
+  padding:13px 16px;
+  transition:border-color 0.2s,background 0.2s;
+  outline:none;
+}
+
+.field-input::placeholder,.field-textarea::placeholder{color:var(--text-muted);}
+.field-input:focus,.field-select:focus,.field-textarea:focus{
+  border-color:var(--rose-soft);
+  background:var(--blush2);
+}
+.field-select option{background:var(--white);}
+.field-textarea{resize:vertical;min-height:90px;}
+
+.row{display:flex;gap:16px;flex-wrap:wrap;}
+.row .field{flex:1;min-width:160px;}
+
+/* ── CHIPS ── */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
+
+.chip{
+  padding:7px 14px;border-radius:20px;
+  border:1px solid var(--border);
+  font-size:12px;cursor:pointer;
+  transition:all 0.2s;color:var(--text-soft);
+  background:var(--white);
+  font-family:'Jost',sans-serif;
+}
+.chip:hover{border-color:var(--rose-soft);color:var(--text);}
+.chip.on{
+  background:rgba(196,133,122,0.1);
+  border-color:var(--rose);color:var(--rose);
+}
+
+/* ── BUTTONS ── */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Jost',sans-serif;
+  font-size:10px;font-weight:500;
+  letter-spacing:0.22em;text-transform:uppercase;
+  padding:15px 32px;border-radius:4px;
+  cursor:pointer;transition:all 0.25s;border:none;
+}
+
+.btn-primary{
+  background:var(--rose);color:var(--white);
+}
+.btn-primary:hover{opacity:0.88;transform:translateY(-1px);box-shadow:0 8px 20px rgba(196,133,122,0.3);}
+.btn-primary:disabled{opacity:0.4;cursor:not-allowed;transform:none;box-shadow:none;}
+
+.btn-outline{
+  background:transparent;color:var(--rose);
+  border:1px solid var(--rose);
+}
+.btn-outline:hover{background:rgba(196,133,122,0.08);}
+
+/* ── AI RESPONSE ── */
+.ai-box{
+  background:var(--blush2);
+  border:1px solid var(--border2);
+  border-radius:8px;
+  padding:24px;margin-top:24px;
+  min-height:80px;
+  font-size:14px;line-height:1.8;
+  color:var(--text);
+  white-space:pre-wrap;
+  display:none;
+}
+.ai-box.show{display:block;animation:fadeIn 0.4s ease;}
+.ai-box.loading{
+  display:flex;align-items:center;
+  justify-content:center;gap:10px;
+  color:var(--rose-soft);font-size:13px;
+}
+
+.dots{display:flex;gap:5px;align-items:center;}
+.dots span{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--rose-soft);
+  animation:pulse 1.2s infinite;opacity:0.4;
+}
+.dots span:nth-child(2){animation-delay:0.2s;}
+.dots span:nth-child(3){animation-delay:0.4s;}
+@keyframes pulse{0%,80%,100%{opacity:0.4}40%{opacity:1}}
+
+/* ── HOOKS GRID ── */
+.hooks-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:14px;margin-top:20px;
+}
+
+.hook-card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:8px;padding:18px;
+  cursor:pointer;transition:all 0.2s;
+  position:relative;overflow:hidden;
+}
+
+.hook-card::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--rose-pale),transparent);
+  opacity:0;transition:opacity 0.2s;
+}
+
+.hook-card:hover{
+  border-color:var(--rose-soft);
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(196,133,122,0.1);
+}
+.hook-card:hover::before{opacity:1;}
+
+.hook-type{
+  font-size:8px;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--rose-soft);margin-bottom:8px;
+}
+
+.hook-text{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:15px;
+  color:var(--text);line-height:1.5;margin-bottom:10px;
+}
+
+.hook-use{
+  font-size:10px;color:var(--rose);opacity:0;
+  transition:opacity 0.2s;letter-spacing:0.1em;
+}
+.hook-card:hover .hook-use{opacity:1;}
+
+/* ── PERSONALITY RESULT ── */
+.persona-result{
+  display:none;margin-top:32px;
+  animation:fadeIn 0.5s ease;
+}
+.persona-result.show{display:block;}
+
+.persona-badge{
+  display:inline-flex;align-items:center;gap:14px;
+  background:var(--blush2);
+  border:1px solid var(--border2);
+  border-radius:8px;padding:18px 24px;
+  margin-bottom:24px;
+}
+
+.persona-icon{font-size:32px;}
+.persona-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;font-style:italic;color:var(--rose);
+}
+.persona-tag{font-size:11px;color:var(--text-soft);margin-top:2px;}
+
+/* Mobile nav */
+.mobile-nav{
+  display:none;
+  position:fixed;bottom:0;left:0;right:0;
+  background:var(--white);
+  border-top:1px solid var(--border);
+  z-index:100;
+}
+.mob-item{
+  flex:1;padding:13px;text-align:center;
+  font-size:18px;cursor:pointer;
+  transition:background 0.2s;
+}
+.mob-item.active{background:var(--blush2);}
+
+@media(max-width:768px){
+  .sidebar{display:none;}
+  .panel{padding:32px 20px 80px;}
+  .mobile-nav{display:flex;}
+  .stat-row{grid-template-columns:repeat(3,1fr);}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-top">
+    <div class="sidebar-eyebrow">The Circle · Members Only</div>
+    <div class="sidebar-title">Content<br><em>Studio</em></div>
+    <div class="sidebar-tag">Built for faceless AI creators who are done overthinking and ready to get to the bag.</div>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-section">Tools</div>
+    <div class="nav-item active" onclick="show('home')">
+      <span class="nav-icon">🌸</span> Home
+    </div>
+    <div class="nav-item" onclick="show('personality')">
+      <span class="nav-icon">✨</span> My Creator Personality
+    </div>
+    <div class="nav-item" onclick="show('calendar')">
+      <span class="nav-icon">🗓</span> 30-Day Calendar
+    </div>
+    <div class="nav-item" onclick="show('justpost')">
+      <span class="nav-icon">⚡</span> Just Post It
+    </div>
+    <div class="nav-item" onclick="show('hooks')">
+      <span class="nav-icon">🔥</span> Hooks Library
+    </div>
+  </nav>
+
+  <div class="sidebar-foot">
+    <div class="member-chip">
+      <div class="member-av">Z</div>
+      <div>
+        <div class="member-name">Circle Member</div>
+        <div class="member-role">Faceless AI Creator</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- HOME -->
+  <div class="panel active" id="panel-home">
+    <div class="page-ey">Welcome to Your Studio</div>
+    <h1 class="page-title">Okay sis,<br><em>let's get to work.</em></h1>
+    <div class="page-sub">
+      No more staring at a blank screen. No more "what do I post today." Every tool in here was built for YOU — the woman running a faceless AI brand, building passive income, and creating content that actually converts. Start anywhere. Just start.
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-box">
+        <div class="stat-n">4</div>
+        <div class="stat-l">AI Tools</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-n">30</div>
+        <div class="stat-l">Days Planned</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-n">∞</div>
+        <div class="stat-l">Fresh Ideas</div>
+      </div>
+    </div>
+
+    <div class="tool-card" onclick="show('personality')">
+      <div class="tool-icon">✨</div>
+      <div class="tool-info">
+        <div class="tool-name">My Creator Personality</div>
+        <div class="tool-desc">5 questions → your exact content style, best formats, and what makes your faceless brand magnetic. Start here if you're still figuring out your lane.</div>
+      </div>
+      <div class="tool-arrow">→</div>
+    </div>
+
+    <div class="tool-card" onclick="show('calendar')">
+      <div class="tool-icon">🗓</div>
+      <div class="tool-info">
+        <div class="tool-name">30-Day Content Calendar</div>
+        <div class="tool-desc">Tell me about your niche and your life. I'll map out a full month of content ideas — formatted, themed, and ready to execute. No blank screens.</div>
+      </div>
+      <div class="tool-arrow">→</div>
+    </div>
+
+    <div class="tool-card" onclick="show('justpost')">
+      <div class="tool-icon">⚡</div>
+      <div class="tool-info">
+        <div class="tool-name">Just Post It</div>
+        <div class="tool-desc">You have 10 minutes and something to say but don't know how to say it. Drop your thought. Get a complete hook, caption, and CTA back in 60 seconds.</div>
+      </div>
+      <div class="tool-arrow">→</div>
+    </div>
+
+    <div class="tool-card" onclick="show('hooks')">
+      <div class="tool-icon">🔥</div>
+      <div class="tool-info">
+        <div class="tool-name">Hooks Library</div>
+        <div class="tool-desc">Proven hooks written for faceless AI creators. Tap any hook, drop your niche, and get it rewritten in your exact voice. The first 3 seconds decide everything.</div>
+      </div>
+      <div class="tool-arrow">→</div>
+    </div>
+  </div>
+
+  <!-- PERSONALITY -->
+  <div class="panel" id="panel-personality">
+    <div class="page-ey">Tool 01</div>
+    <h1 class="page-title">My Creator<br><em>Personality</em></h1>
+    <div class="page-sub">
+      Okay real talk — half the reason you're overthinking your content is because you don't actually know what KIND of creator you are yet. Answer these five questions and I'll tell you exactly. Your formats, your strengths, your secret weapon, and what to stop doing immediately.
+    </div>
+
+    <div class="field">
+      <label class="field-label">What does your AI persona represent?</label>
+      <input class="field-input" id="p-niche" placeholder="e.g. soft life, passive income, luxury AI influencer, unbothered baddie...">
+    </div>
+
+    <div class="field">
+      <label class="field-label">When you scroll and stop — what made you stop?</label>
+      <div class="chips" id="chips-stop">
+        <span class="chip" onclick="tog(this)">A real, raw moment</span>
+        <span class="chip" onclick="tog(this)">Aesthetic visuals that hit</span>
+        <span class="chip" onclick="tog(this)">Something funny & relatable</span>
+        <span class="chip" onclick="tog(this)">A tip I didn't know</span>
+        <span class="chip" onclick="tog(this)">A transformation story</span>
+        <span class="chip" onclick="tog(this)">Luxury & aspiration</span>
+        <span class="chip" onclick="tog(this)">A "she gets me" moment</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">How do you feel about your faceless brand right now?</label>
+      <div class="chips" id="chips-brand">
+        <span class="chip" onclick="togOne(this,'chips-brand')">She's just getting started</span>
+        <span class="chip" onclick="togOne(this,'chips-brand')">She exists but isn't consistent</span>
+        <span class="chip" onclick="togOne(this,'chips-brand')">She's growing but not converting</span>
+        <span class="chip" onclick="togOne(this,'chips-brand')">She's established — I want more</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Your biggest content block right now is...</label>
+      <div class="chips" id="chips-block">
+        <span class="chip" onclick="tog(this)">I don't know what to post</span>
+        <span class="chip" onclick="tog(this)">I overthink everything</span>
+        <span class="chip" onclick="tog(this)">My content doesn't feel like ME</span>
+        <span class="chip" onclick="tog(this)">I post but get no engagement</span>
+        <span class="chip" onclick="tog(this)">I'm not consistent enough</span>
+        <span class="chip" onclick="tog(this)">I don't know how to sell without being pushy</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Your content goal right now is...</label>
+      <div class="chips" id="chips-goal">
+        <span class="chip" onclick="togOne(this,'chips-goal')">Grow my following fast</span>
+        <span class="chip" onclick="togOne(this,'chips-goal')">Drive sales to my digital products</span>
+        <span class="chip" onclick="togOne(this,'chips-goal')">Build a loyal community around my persona</span>
+        <span class="chip" onclick="togOne(this,'chips-goal')">Get brand deals & affiliates</span>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" onclick="runPersonality()">✨ Reveal My Creator Personality</button>
+    <div class="ai-box" id="res-personality"></div>
+  </div>
+
+  <!-- CALENDAR -->
+  <div class="panel" id="panel-calendar">
+    <div class="page-ey">Tool 02</div>
+    <h1 class="page-title">30-Day<br><em>Calendar</em></h1>
+    <div class="page-sub">
+      One month. Fully mapped out. I'm going to take what you give me and build you a real content plan — not generic tips, actual post ideas with formats, hooks, and themes. Fill this in honestly and I'll do the rest.
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label class="field-label">Your AI persona's niche</label>
+        <input class="field-input" id="cal-niche" placeholder="e.g. soft life AI influencer, passive income baddie...">
+      </div>
+      <div class="field">
+        <label class="field-label">How often are you posting?</label>
+        <select class="field-select" id="cal-freq">
+          <option value="3">3x per week</option>
+          <option value="5" selected>5x per week (recommended)</option>
+          <option value="7">Daily</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Who is she attracting? (your dream follower)</label>
+      <input class="field-input" id="cal-audience" placeholder="e.g. women 25-40 who want passive income without showing their face...">
+    </div>
+
+    <div class="field">
+      <label class="field-label">What formats does your AI persona work in?</label>
+      <div class="chips" id="chips-format">
+        <span class="chip" onclick="tog(this)">AI Reels / video scenes</span>
+        <span class="chip" onclick="tog(this)">Carousels</span>
+        <span class="chip" onclick="tog(this)">Static aesthetic posts</span>
+        <span class="chip" onclick="tog(this)">Stories</span>
+        <span class="chip" onclick="tog(this)">UGC-style content</span>
+        <span class="chip" onclick="tog(this)">Voiceover reels</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Anything happening this month I should build around?</label>
+      <input class="field-input" id="cal-events" placeholder="e.g. new product launch, price increase April 1, a collab...">
+    </div>
+
+    <div class="field">
+      <label class="field-label">What are you selling or promoting right now?</label>
+      <input class="field-input" id="cal-product" placeholder="e.g. digital products, Circle membership, affiliate links...">
+    </div>
+
+    <button class="btn btn-primary" onclick="runCalendar()">🗓 Build My 30-Day Plan</button>
+    <div class="ai-box" id="res-calendar"></div>
+  </div>
+
+  <!-- JUST POST IT -->
+  <div class="panel" id="panel-justpost">
+    <div class="page-ey">Tool 03</div>
+    <h1 class="page-title">Just<br><em>Post It.</em></h1>
+    <div class="page-sub">
+      Sis I need you to stop waiting for the perfect idea. You have something on your mind right now — a feeling, a moment, a win, something you noticed today. Give it to me. I'll turn it into a complete post that sounds like YOU and actually makes people stop scrolling.
+    </div>
+
+    <div class="field">
+      <label class="field-label">What's on your mind right now? (anything — be real)</label>
+      <textarea class="field-textarea" id="jp-moment" placeholder="e.g. I almost didn't post today but I did anyway... / I made a sale while I was at the grocery store... / I'm tired but I'm still showing up... / My AI girl just hit different in this new scene..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">What do you want this post to do?</label>
+      <div class="chips" id="chips-jpgoal">
+        <span class="chip" onclick="togOne(this,'chips-jpgoal')">Get saves & shares</span>
+        <span class="chip" onclick="togOne(this,'chips-jpgoal')">Drive to my product or link</span>
+        <span class="chip" onclick="togOne(this,'chips-jpgoal')">Grow my following</span>
+        <span class="chip" onclick="togOne(this,'chips-jpgoal')">Start a real conversation</span>
+        <span class="chip" onclick="togOne(this,'chips-jpgoal')">Just connect — no agenda</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Your persona's vibe (optional — helps me match your voice)</label>
+      <input class="field-input" id="jp-vibe" placeholder="e.g. soft life, unbothered, aspirational, real & raw...">
+    </div>
+
+    <button class="btn btn-primary" onclick="runJustPost()">⚡ Write My Post</button>
+    <div class="ai-box" id="res-justpost"></div>
+  </div>
+
+  <!-- HOOKS -->
+  <div class="panel" id="panel-hooks">
+    <div class="page-ey">Tool 04</div>
+    <h1 class="page-title">Hooks<br><em>Library</em></h1>
+    <div class="page-sub">
+      The first three seconds decide if she keeps scrolling or stays. These hooks are written specifically for faceless AI creators — tap any one to customize it for your exact persona and niche. Your hook should stop her mid-scroll every single time.
+    </div>
+
+    <div class="field">
+      <label class="field-label">Filter by vibe</label>
+      <div class="chips">
+        <span class="chip on" onclick="filterH(this,'all')">All</span>
+        <span class="chip" onclick="filterH(this,'story')">Story / Reveal</span>
+        <span class="chip" onclick="filterH(this,'money')">Income & Money</span>
+        <span class="chip" onclick="filterH(this,'softlife')">Soft Life</span>
+        <span class="chip" onclick="filterH(this,'faceless')">Faceless Creator</span>
+        <span class="chip" onclick="filterH(this,'mindset')">Mindset</span>
+        <span class="chip" onclick="filterH(this,'product')">Product Push</span>
+      </div>
+    </div>
+
+    <div class="hooks-grid" id="hooks-grid"></div>
+
+    <div class="divider"></div>
+
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;color:var(--text);margin-bottom:6px;">Make It <em style="font-style:italic;color:var(--rose);">Yours</em></h2>
+    <p style="font-size:13px;color:var(--text-soft);margin-bottom:24px;">Tap a hook above or paste your own. Tell me your persona and I'll rewrite it in your exact voice.</p>
+
+    <div class="field">
+      <label class="field-label">Hook to customize</label>
+      <input class="field-input" id="hook-input" placeholder="Tap a hook above or paste one here...">
+    </div>
+
+    <div class="field">
+      <label class="field-label">Your persona's niche & vibe</label>
+      <input class="field-input" id="hook-niche" placeholder="e.g. soft life faceless AI brand, passive income, luxury aesthetic...">
+    </div>
+
+    <button class="btn btn-primary" onclick="customizeHook()">🔥 Make This Hook Mine</button>
+    <div class="ai-box" id="res-hook"></div>
+  </div>
+
+</main>
+</div>
+
+<!-- Mobile nav -->
+<div class="mobile-nav">
+  <div class="mob-item active" onclick="show('home')">🌸</div>
+  <div class="mob-item" onclick="show('personality')">✨</div>
+  <div class="mob-item" onclick="show('calendar')">🗓</div>
+  <div class="mob-item" onclick="show('justpost')">⚡</div>
+  <div class="mob-item" onclick="show('hooks')">🔥</div>
+</div>
+
+<script>
+// ── NAVIGATION ──
+const panels = ['home','personality','calendar','justpost','hooks'];
+
+function show(id) {
+  panels.forEach(p => {
+    document.getElementById('panel-'+p).classList.remove('active');
+  });
+  document.querySelectorAll('.nav-item').forEach((n,i) => {
+    n.classList.toggle('active', panels[i] === id);
+  });
+  document.querySelectorAll('.mob-item').forEach((n,i) => {
+    n.classList.toggle('active', panels[i] === id);
+  });
+  document.getElementById('panel-'+id).classList.add('active');
+  document.querySelector('.main').scrollTo(0,0);
+}
+
+// ── CHIPS ──
+function tog(el) { el.classList.toggle('on'); }
+function togOne(el, groupId) {
+  document.getElementById(groupId)?.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+  el.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+  el.classList.add('on');
+}
+function getChips(el) {
+  return Array.from(el.querySelectorAll('.chip.on')).map(c => c.textContent).join(', ');
+}
+
+// ── AI CALL ──
+async function ai(prompt, boxId) {
+  const box = document.getElementById(boxId);
+  box.className = 'ai-box loading show';
+  box.innerHTML = '<div class="dots"><span></span><span></span><span></span></div> <span style="color:var(--text-soft);font-size:13px">Your studio is thinking...</span>';
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    const data = await res.json();
+    const text = data.content?.map(b => b.text||'').join('') || 'Something went wrong — try again sis.';
+    box.className = 'ai-box show';
+    box.textContent = text;
+  } catch(e) {
+    box.className = 'ai-box show';
+    box.textContent = 'Connection issue — try again in a second.';
+  }
+}
+
+// ── PERSONALITY ──
+async function runPersonality() {
+  const niche = document.getElementById('p-niche').value;
+  if (!niche) { alert('Tell me about your AI persona first 🌸'); return; }
+
+  const stop = getChips(document.getElementById('chips-stop'));
+  const brand = getChips(document.getElementById('chips-brand'));
+  const block = getChips(document.getElementById('chips-block'));
+  const goal = getChips(document.getElementById('chips-goal'));
+
+  const prompt = `You are the content strategist inside "The Circle" — a sisterhood community created by Zaria Monet for women running FACELESS AI creator brands. Your voice is warm, direct, and real — like a big sis who already figured it out and is giving you the honest breakdown. Not corporate. Not generic AI.
+
+A Circle member just filled out her Creator Personality quiz. Based on her answers, reveal her Content Personality.
+
+HER ANSWERS:
+- Her AI persona's niche/vibe: ${niche}
+- What makes her stop scrolling: ${stop || 'not specified'}
+- Where her faceless brand is right now: ${brand || 'not specified'}
+- Her content blocks: ${block || 'not specified'}
+- Her content goal: ${goal || 'not specified'}
+
+Give her:
+
+✨ HER CONTENT PERSONALITY TYPE
+A creative name that fits a faceless AI creator (e.g. "The Soft Architect", "The Silent Flex", "The Aesthetic Earner", "The Quiet Convert")
+
+💬 WHAT THIS MEANS FOR HER (2-3 sentences, speak directly to her)
+
+🎬 HER 3 BEST CONTENT FORMATS
+Be specific for a faceless AI brand (not just "reels" — say "moody AI lifestyle reels with voiceover" or "before/after persona transformation carousels")
+
+⚡ HER SECRET WEAPON
+The one thing that makes her faceless brand magnetic when she leans into it
+
+🚫 STOP DOING THIS
+One specific thing holding her back
+
+💌 HER CONTENT MANTRA
+One sentence she can post on her wall and live by
+
+Speak directly to her. Keep it punchy and personal. No fluff. She came here for real answers.`;
+
+  await ai(prompt, 'res-personality');
+}
+
+// ── CALENDAR ──
+async function runCalendar() {
+  const niche = document.getElementById('cal-niche').value;
+  if (!niche) { alert('Tell me your niche first 🌸'); return; }
+
+  const audience = document.getElementById('cal-audience').value;
+  const freq = document.getElementById('cal-freq').value;
+  const events = document.getElementById('cal-events').value;
+  const product = document.getElementById('cal-product').value;
+  const formats = getChips(document.getElementById('chips-format'));
+
+  const prompt = `You are the content strategist inside "The Circle" by Zaria Monet — a community for women running FACELESS AI creator brands. Your job is to build a practical, specific 30-day content calendar for this member.
+
+ABOUT HER:
+- AI persona niche: ${niche}
+- Dream audience: ${audience || 'women building passive income'}
+- Posting frequency: ${freq}x per week
+- Her content formats: ${formats || 'AI Reels, Carousels'}
+- This month she has: ${events || 'nothing specific'}
+- She is promoting: ${product || 'digital products and affiliate links'}
+
+BUILD her 30-day content calendar. For each week:
+
+WEEK THEME — one clear focus for the week
+Then list each posting day with:
+- Post concept (specific, not generic — written for a FACELESS AI brand)
+- Format (AI Reel, Carousel, Static, Story, Voiceover Reel, UGC-style)
+- The hook or opening line
+- 💰 Mark one post per week as the MONEY POST that drives to her offer
+
+WEEK STRUCTURE:
+- Week 1: Introduce the persona, build intrigue and relatability
+- Week 2: Add value — tips, transformations, her world
+- Week 3: Social proof and results — what her persona represents
+- Week 4: Sell and close — build toward any events, launches, or offers
+
+Rules:
+- Every idea must feel made for a FACELESS AI creator, not a regular influencer
+- Include at least 2 viral-format hooks per week (POV, "what I wish I knew", "she doesn't know I...", AI reveal moments)
+- Money posts should feel natural, not salesy
+- Keep it real and executable — she's a real woman with a real life
+
+Format cleanly with Week headers. Be specific.`;
+
+  await ai(prompt, 'res-calendar');
+}
+
+// ── JUST POST IT ──
+async function runJustPost() {
+  const moment = document.getElementById('jp-moment').value;
+  if (!moment) { alert('Tell me what\'s on your mind sis 🌸'); return; }
+
+  const goal = getChips(document.getElementById('chips-jpgoal'));
+  const vibe = document.getElementById('jp-vibe').value;
+
+  const prompt = `You are the personal content writer inside "The Circle" by Zaria Monet. You write for women running FACELESS AI creator brands. The voice is: direct, warm, aspirational, soft life meets boss moves. Real woman energy — not hustle culture, not fake positivity.
+
+A Circle member wants to post RIGHT NOW. Turn her raw moment into a complete Instagram post for her faceless AI brand.
+
+HER MOMENT: "${moment}"
+POST GOAL: ${goal || 'get saves and shares'}
+HER VIBE: ${vibe || 'soft life, unbothered, building in silence'}
+
+Write her complete post:
+
+🎣 HOOK (1 line — stop the scroll, under 12 words)
+
+📝 CAPTION
+3-5 sentences. Real, her voice, speaks to the woman she's attracting. End with something that pulls engagement naturally.
+
+📣 CTA
+One clear, soft call to action (save this / drop an emoji / link in bio / comment X)
+
+#️⃣ HASHTAGS
+8-10 hashtags on one line — mix of niche, reach, and community tags relevant to a faceless AI creator
+
+💡 WHY THIS WORKS
+One sentence explaining the strategy so she learns while she posts
+
+Make it feel like a real woman wrote it, not AI. She should read this and think "yes, that's exactly what I wanted to say."`;
+
+  await ai(prompt, 'res-justpost');
+}
+
+// ── HOOKS ──
+const HOOKS = [
+  {type:'faceless', text:'She\'s not real. But the results are. Here\'s what my AI persona made this month.'},
+  {type:'faceless', text:'POV: You built a brand nobody can copy because they don\'t know who she is.'},
+  {type:'faceless', text:'I never show my face. My bank account doesn\'t care.'},
+  {type:'faceless', text:'She\'s AI. The income is not. Let me show you how this works.'},
+  {type:'story', text:'I almost gave up on her. Then this happened.'},
+  {type:'story', text:'Nobody told me building a faceless brand would feel like this.'},
+  {type:'story', text:'Six months ago I didn\'t know what an AI influencer was. Now [result].'},
+  {type:'money', text:'I made money while I was [doing ordinary thing]. No face required.'},
+  {type:'money', text:'The $[X] I made this month started with one [simple thing].'},
+  {type:'money', text:'Your face is not the product. Your content is. Here\'s the difference.'},
+  {type:'softlife', text:'What my mornings look like when the passive income is actually passive.'},
+  {type:'softlife', text:'She\'s AI. The soft life she represents? That\'s the goal.'},
+  {type:'softlife', text:'I built her so I could live like her. Here\'s where we are now.'},
+  {type:'mindset', text:'The version of you that already has it? She stopped waiting to be ready.'},
+  {type:'mindset', text:'You don\'t have a content problem. You have a permission problem.'},
+  {type:'mindset', text:'Soft life isn\'t about doing less. It\'s about setting it up right.'},
+  {type:'product', text:'If you\'re still [doing it the hard way], I made something for you.'},
+  {type:'product', text:'She doesn\'t post for likes. She posts for conversions. Here\'s how.'},
+];
+
+function renderHooks(filter='all') {
+  const grid = document.getElementById('hooks-grid');
+  const list = filter === 'all' ? HOOKS : HOOKS.filter(h => h.type === filter);
+  grid.innerHTML = list.map(h => `
+    <div class="hook-card" onclick="useHook('${h.text.replace(/'/g,"\\'")}')">
+      <div class="hook-type">${h.type}</div>
+      <div class="hook-text">"${h.text}"</div>
+      <div class="hook-use">Tap to customize →</div>
+    </div>
+  `).join('');
+}
+
+function filterH(el, type) {
+  el.closest('.chips').querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+  el.classList.add('on');
+  renderHooks(type);
+}
+
+function useHook(text) {
+  document.getElementById('hook-input').value = text;
+  document.getElementById('hook-input').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+async function customizeHook() {
+  const hook = document.getElementById('hook-input').value;
+  const niche = document.getElementById('hook-niche').value;
+  if (!hook) { alert('Paste or tap a hook first 🌸'); return; }
+
+  const prompt = `You are the content strategist inside "The Circle" by Zaria Monet, writing for women with FACELESS AI creator brands.
+
+A member wants to customize this hook for her brand:
+HOOK: "${hook}"
+HER NICHE/VIBE: ${niche || 'soft life faceless AI brand, passive income, luxury aesthetic'}
+
+Give her:
+
+✏️ CUSTOMIZED HOOK
+Rewritten specifically for her faceless AI brand. Punchy, under 12 words, stops the scroll.
+
+🔄 3 VARIATIONS
+Three different angles of the same hook — different tones (mysterious, direct, aspirational)
+
+📖 THE FULL OPENING
+Hook + the first 2 sentences to keep her reading. Make it flow naturally.
+
+📱 BEST FORMAT FOR THIS HOOK
+Tell her exactly what format this hook works best for (AI Reel, Carousel, Static, etc.) and why in one sentence.
+
+Keep the voice real — warm, direct, soft life meets strategy. Like her big sis who already figured it out.`;
+
+  await ai(prompt, 'res-hook');
+}
+
+// Init
+renderHooks();
+</script>
+</body>
+</html>
